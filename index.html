@@ -27,10 +27,10 @@
   <link rel="manifest" href="site.webmanifest" />
   <meta name="indexnow-key" content="b9e4c7d1a2f053e8612d4b7c9a0f3e52" />
 
-  <!-- Fonts: Shippori Mincho (headings) + Zen Kaku Gothic New (text and UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Fonts: Montserrat + Amsterdam Laviera, self-hosted (css/main.css) -->
+  <link rel="preload" href="assets/fonts/montserrat-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/amsterdam-laviera.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="preload" as="image" href="assets/img/landing-page-1200.webp" imagesrcset="assets/img/landing-page-800.webp 800w, assets/img/landing-page-1200.webp 1200w" imagesizes="(max-width: 900px) 100vw, 55vw" />
   <link rel="stylesheet" href="css/main.css" />
@@ -226,6 +226,16 @@
     <section id="home" class="hero" aria-labelledby="hero-h1">
       <div class="wrap hero-grid">
         <div data-enter>
+          <svg class="hero-swoosh" viewBox="0 0 640 96" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="swoosh-g" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#3fae49"/><stop offset="0.2" stop-color="#f2c318"/><stop offset="0.38" stop-color="#f28a1e"/>
+                <stop offset="0.55" stop-color="#e8453c"/><stop offset="0.75" stop-color="#c94f9b"/><stop offset="1" stop-color="#3f63c9"/>
+              </linearGradient>
+            </defs>
+            <path pathLength="1" d="M4 90 C 120 44, 270 10, 400 10 S 590 36, 636 70" stroke="url(#swoosh-g)" stroke-width="3" stroke-linecap="round"/>
+            <path pathLength="1" d="M150 52 C 240 26, 330 18, 450 30" stroke="url(#swoosh-g)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+          </svg>
           <h1 class="hero-h1" id="hero-h1">Staff transport and group travel from Ahmedabad. <em>Since 2008.</em></h1>
           <p class="hero-sub">Daily cabs and staff buses for companies like Mitsubishi Electric, Nestl&eacute; and Tata. Pilgrimages and holidays for families and groups, anywhere in India.</p>
           <div class="hero-btns">
@@ -794,7 +804,7 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <img src="assets/img/brand/logo-white-sm.png" alt="Spectrum Tours &amp; Travels" width="358" height="120" loading="lazy" />
-        <p>Corporate cabs, staff transport and group tours from Ahmedabad since 2008. Your journey is our purpose.</p>
+        <p>Corporate cabs, staff transport and group tours from Ahmedabad since 2008.<span class="sig">Your journey is our purpose</span></p>
       </div>
       <div>
         <p class="foot-col-h">On this page</p>
@@ -826,7 +836,7 @@
     </div>
     <div class="wrap footer-base">
       <p>&copy; <span data-year>2026</span> Spectrum Tour &amp; Travel. GST 24AYYPS9396M1ZW.</p>
-      <p>Founded 11 November 2008, Ahmedabad.</p>
+      <p>Founded 11 November 2008, Ahmedabad. <span class="credit">Site by <a href="https://thealgothrim.com" target="_blank" rel="noopener">The Algothrim</a></span></p>
     </div>
   </footer>
 

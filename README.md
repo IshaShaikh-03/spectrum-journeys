@@ -28,7 +28,7 @@
 
 Spectrum sells reliable movement: daily staff transport and executive cabs for companies like Mitsubishi Electric, Nestlé and Tata, and organised pilgrimage and leisure trips for families and groups. The site has two readers. A corporate travel desk wants proof (the fleet, the compliance numbers, the clients already served) and a fast way to ask for a quote. A family planning Chardham wants to see the vehicle and talk to a person.
 
-So the design borrows from Japanese editorial restraint rather than a tourism template: warm washi-paper grounds, sumi-black type set in a Mincho serif, sharp edges, wide margins (ma) and section names set vertically in the margin. One vermilion hanko-style seal marks the founding year. The black script logo and its rainbow come from Spectrum's business cards; the rainbow appears once, as a hairline at the top of the page. The photographs carry the colour. Every section ends in a call, a WhatsApp chat or the enquiry form, and on phones a call and WhatsApp bar stays at the bottom of the screen.
+So the design borrows from Japanese editorial restraint rather than a tourism template: warm washi-paper grounds, sumi-black type in light Montserrat, soft rounded shapes that follow the flowing logo, wide margins (ma) and section names set vertically in the margin. One vermilion hanko-style seal marks the founding year. The black script logo and its rainbow come from Spectrum's business cards; the rainbow appears once, as a hairline at the top of the page. The photographs carry the colour. Every section ends in a call, a WhatsApp chat or the enquiry form, and on phones a call and WhatsApp bar stays at the bottom of the screen.
 
 ## Screenshots
 
@@ -68,7 +68,7 @@ So the design borrows from Japanese editorial restraint rather than a tourism te
 |---|---|
 | Markup | Semantic HTML5 |
 | Style | One CSS file with custom properties: washi paper, sumi ink, one vermilion seal, the logo's rainbow as a hairline |
-| Type | Shippori Mincho for headings, Zen Kaku Gothic New for text and UI |
+| Type | Montserrat (the logo's "TOURS & TRAVELS" face) for everything, Light for big type; Amsterdam Laviera, a brush script close to the logo's "Spectrum", for a few signature words. Both self-hosted from FontSpace in `assets/fonts/` |
 | Script | Vanilla JavaScript, no dependencies |
 | Forms | Formspree |
 | Images | WebP in three sizes, made with sharp |

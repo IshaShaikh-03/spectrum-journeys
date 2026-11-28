@@ -5,16 +5,24 @@
    labels, sharp edges and room to breathe (ma). The logo's rainbow
    stays as a single hairline at the very top of the page.
 ============================================================ */
+/* Fonts (self-hosted, from FontSpace): Montserrat matches the logo's "TOURS & TRAVELS";
+   Amsterdam Laviera is the brush script closest to the logo's "Spectrum" (Gaurav's pick), used only for signature accents. */
+@font-face { font-family: 'Montserrat'; src: url('../assets/fonts/montserrat-300.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Montserrat'; src: url('../assets/fonts/montserrat-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Montserrat'; src: url('../assets/fonts/montserrat-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Montserrat'; src: url('../assets/fonts/montserrat-600.woff2') format('woff2'); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Amsterdam Laviera'; src: url('../assets/fonts/amsterdam-laviera.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
 :root {
   --bg:      #f7f4ee;   /* kinari washi */
   --bg-2:    #efebe2;
   --bg-3:    #e6e0d3;
-  --ink:     #1c1b19;   /* sumi */
+  --ink:     #24221f;   /* sumi, softened */
   --ink-2:   #3b3933;
   --muted:   #6c675d;
   --line:    #ddd6c8;
   --line-2:  #c7bfaf;
-  --dark:    #1c1b19;
+  --dark:    #24221f;
   --dark-2:  #26241f;
   --on-dark: #f3efe6;
   --on-dark-2: rgba(243, 239, 230, 0.66);
@@ -25,18 +33,20 @@
   --display-weight: 500; --display-tracking: 0;
   --t-h2: clamp(30px, 3.6vw, 48px); --t-h3: 26px; --t-lead: 19px; --t-small: 14px;
   --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
-  --r-md: 2px; --r-lg: 2px; --nav: var(--nav-h);
+  --r-md: 14px; --r-lg: 20px; --nav: var(--nav-h);
   --ok:      #1f7a3d;
   --error:   #b3261e;
   --rainbow: linear-gradient(90deg, #3fae49, #f2c318, #f28a1e, #e8453c, #c94f9b, #3f63c9);
 
-  --font-display: 'Shippori Mincho', 'Yu Mincho', Georgia, serif;
-  --font-ui:      'Zen Kaku Gothic New', system-ui, sans-serif;
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-ui:      'Montserrat', system-ui, sans-serif;
+  --font-script:  'Amsterdam Laviera', 'Segoe Script', cursive;
 
   --wrap:   1240px;
   --gutter: clamp(20px, 5vw, 64px);
-  --r:      2px;
-  --r-sm:   2px;
+  --r:      20px;
+  --r-sm:   12px;
+  --r-pill: 999px;
   --nav-h:  76px;
   --sec-y:  clamp(96px, 12vw, 168px);
 
@@ -53,7 +63,8 @@ body {
   font-family: var(--font-ui);
   font-size: 16px;
   line-height: 1.8;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -242,6 +253,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [data-enter] > :nth-child(2) { animation-delay: 0.5s; }
 [data-enter] > :nth-child(3) { animation-delay: 0.62s; }
 [data-enter] > :nth-child(4) { animation-delay: 0.74s; }
+[data-enter] > :nth-child(5) { animation-delay: 0.86s; }
 .hero-h1.is-split { animation: none; }
 .hero-h1 .w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .hero-h1 .w > span { display: inline-block; animation: wordUp 1s var(--ease) both; animation-delay: calc(var(--wi) * 55ms + 80ms); }
@@ -509,6 +521,8 @@ footer, .site-footer-rp { background: var(--dark); color: var(--on-dark-2); posi
   width: 40px;
 }
 @media (min-width: 1400px) { .line-map { display: block; } }
+.line-map { transition: opacity var(--med) var(--ease); }
+.line-map.is-away { opacity: 0; pointer-events: none; }
 .line-map__track, .line-map__done {
   position: absolute; left: 7px; top: 0; width: 3px; border-radius: 3px;
 }
@@ -836,4 +850,67 @@ footer, .site-footer-rp { background: var(--dark); color: var(--on-dark-2); posi
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
+
+
+/* ============================================================
+   SOFT PASS: the logo is a flowing brush script, so the page is too.
+   Montserrat (Light for big type), pill buttons, round seal, rounded
+   frames, one brush-script signature in a few places.
+============================================================ */
+/* Type */
+.hero-h1, .sec-h2, .rp-h1, .notfound-h1, .statement .mo-wh__text { font-weight: 300; letter-spacing: -0.015em; }
+.hero-h1 { line-height: 1.12; }
+.sec-h2 { line-height: 1.15; }
+.fleet-name, .route-title, .pillar-title, .tour-title, .desk-h, .more-routes-h, .board-h,
+.rp-sec-h, .rp-sec-h3, .rp-card-h, .rp-itinerary-h, .rp-sidebar-h, .stop-name, .clients-cap,
+.faq-q, .aud-h2 { font-weight: 500; letter-spacing: -0.01em; }
+.aud-h2 { font-weight: 400; }
+.stat-n, .hero-facts dt, .desk-phone, .contact-big, .about-stamp-n { font-weight: 300; letter-spacing: -0.02em; }
+.faq-q { font-size: 18px; }
+.statement .mo-wh__text { line-height: 1.35; }
+
+/* The signature: emphasis in headings is written in the brush script */
+.hero-h1 em, .rp-h1 em, .notfound-h1 em, .sig {
+  font-family: var(--font-script); font-style: normal; font-weight: 400; letter-spacing: 0;
+  font-size: 1.12em; line-height: 0.9; color: var(--ink);
+  display: inline-block; padding: 0 0.15em 0.12em 0.02em;
+}
+.rp-h1 em { color: #fff; }
+.hero-h1 em { display: block; width: max-content; margin-top: 0.3em; font-size: 0.92em; white-space: nowrap; }
+@keyframes sign { from { clip-path: inset(-30% 100% -30% -10%); } to { clip-path: inset(-30% -10% -30% -10%); } }
+.hero-h1.is-split em { animation: sign 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.75s both; }
+.statement strong { font-family: var(--font-script); font-weight: 400; font-size: 1.2em; line-height: 0.8; }
+.footer-brand .sig { display: block; margin-top: 14px; font-size: 30px; color: #f3efe6; padding: 0; }
+
+/* Soft shapes */
+.btn-solid, .btn-ghost, .form-submit, .nav-book, .rp-cta, .rp-sidebar-btn, .rp-sidebar-wa, .mob-bar a, .mob-close { border-radius: var(--r-pill); }
+.nav-links a { border-radius: var(--r-pill); }
+.form-ctrl { border-radius: var(--r-sm); }
+.board { border-radius: var(--r); }
+.flap { border-radius: 4px; }
+.board .now { border-radius: var(--r-pill); }
+.text-link { background-position: 0 calc(100% - 9px); }
+.stats { border-radius: var(--r); border: 1px solid var(--line-2); border-block: 1px solid var(--line-2); }
+.fleet-media--type::after { border-radius: calc(var(--r) - 8px); }
+.about-cred, .pillar, .contact-block, .tour-row, .faq-item { border-color: var(--line); }
+
+/* The seal becomes a round hanko */
+.seal { border-radius: 50%; box-shadow: inset 0 0 0 3px var(--shu), inset 0 0 0 4.5px rgba(251,243,234,0.85); }
+.seal-n { font-weight: 500; letter-spacing: -0.02em; }
+.seal-l { font-size: 8.5px; letter-spacing: 0.1em; }
+
+/* The logo's swoosh, drawn once across the top of the hero */
+.hero-swoosh { display: block; width: min(420px, 78%); height: auto; overflow: visible; margin: 0 0 14px -6px; pointer-events: none; }
+.hero-swoosh path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: swoosh 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards; }
+@keyframes swoosh { to { stroke-dashoffset: 0; } }
+
+/* The maker's credit, quiet */
+.credit { opacity: 0.75; }
+.credit a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--med) var(--ease); }
+.credit a:hover { background-size: 100% 1px; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-swoosh path { stroke-dashoffset: 0; animation: none; }
+  .hero-h1.is-split em { animation: none; }
 }

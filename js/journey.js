@@ -30,6 +30,8 @@
             w.appendChild(inner); frag.appendChild(w);
           });
           child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName === 'EM') {
+          child.setAttribute('aria-hidden', 'true');
         } else if (child.nodeType === 1) {
           wrapWords(child);
         }
@@ -64,6 +66,8 @@
       const p = atEnd ? 1 : (idx + frac) / (n - 1);
       const here = atEnd ? n - 1 : (frac > 0.92 ? idx + 1 : idx);
       map.style.setProperty('--p', p.toFixed(4));
+      const foot = document.querySelector('footer');
+      map.classList.toggle('is-away', !!foot && foot.getBoundingClientRect().top < window.innerHeight * 0.85);
       stations.forEach((li, i) => {
         li.classList.toggle('is-here', i === here);
         li.classList.toggle('is-past', i < here);
