@@ -49,7 +49,7 @@ So the design borrows from Japanese editorial restraint rather than a tourism te
 - **Why Spectrum.** Trained, ID-verified drivers, GPS on every vehicle, CCTV in staff buses, the Motor Transport Act registration, GST and PAN, and 24/7 support.
 - **Tours.** Pilgrimage circuits, Rajasthan, the Himalayas, Kerala, Goa and corporate retreats.
 - **Route pages** for Chardham Yatra, Somnath and Dwarka, and the Statue of Unity, each with its own itinerary, FAQ and booking buttons.
-- **Trust.** The companies served, client stories, the company story since 2008 and a FAQ.
+- **Trust.** The companies served as a logo wall (official logos in `assets/img/clients/`, grey until hovered; companies without a usable official logo appear as text), the company story since 2008 and a FAQ.
 - **Enquiries.** Call, WhatsApp, or a form that sends straight to the office's inbox.
 
 ## How it's built

@@ -194,6 +194,14 @@
     if (card && window.matchMedia('(hover: hover)').matches) card.addEventListener('mouseenter', fill);
   });
 
+  // ── Logo wall: on touch screens (no hover) the logos take their colour one by one as the wall comes into view ──
+  const wall = document.querySelector('.logo-wall');
+  if (wall && !window.matchMedia('(hover: hover)').matches) {
+    const cellsL = [...wall.children];
+    if (reduced) cellsL.forEach(c => c.classList.add('is-lit'));
+    else onceInView(wall, () => cellsL.forEach((c, i) => setTimeout(() => c.classList.add('is-lit'), 150 + i * 110)));
+  }
+
   // ── Tour pages: the route draws itself as a line of stations ──
   document.querySelectorAll('.stops').forEach(list => {
     [...list.children].forEach((li, i) => li.style.setProperty('--i', i));
