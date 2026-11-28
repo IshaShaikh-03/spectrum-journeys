@@ -174,7 +174,7 @@
     if (sm.dataset.convoy) {
       for (let b = 0; b < Number(sm.dataset.convoy); b++) sm.appendChild(makeBus(40, true));
     } else {
-      sm.appendChild(makeBus(Number(sm.dataset.seats || 32), false));
+      sm.appendChild(makeBus(Number(sm.dataset.seats || 32), sm.dataset.small === '1'));
     }
     const seats = [...sm.querySelectorAll('i:not(.gap)')];
     if (reduced) return;

@@ -54,7 +54,7 @@ So the design borrows from Japanese editorial restraint rather than a tourism te
 
 ## How it's built
 
-- **No framework, no build step.** `index.html`, `css/main.css` and `js/main.js`, served as they are. The only tooling is `scripts/convert-images.mjs`, which uses sharp to turn the source PNGs into 400, 800 and 1200 px WebP files for `srcset`.
+- **No framework, no build step.** `index.html`, `css/main.css` and `js/main.js`, served as they are. Photographs are WebP in three or four widths for `srcset`; the full-size originals live in the client folder (`Work/Clients/Spectrum Tours and Travels/Website Images`), not in this repo.
 - **A journey, not a template.** On wide screens the page is drawn as a railway line in the left margin: it starts at Ahmedabad, every section is a station, and a vermilion carriage rides it as you scroll (`js/journey.js`). Tours sit on a split-flap routes board that marks what is in season this month; vehicles without photos show their seat plan, filling seat by seat; each tour page draws its route as a line of stations; in Chrome, a tour photo morphs into its page (View Transitions).
 - **Two scroll moments** from the design kit (`js/moments/`): a statement that darkens word by word, and one trip told in four photographs that wipe up from the foot.
 - **Quiet everywhere else.** The hero enters once on load (words rise, the photo is uncovered, the seal stamps); links, cards and photos answer the pointer. Under reduced motion everything rests in its finished state.

@@ -640,6 +640,16 @@ footer, .site-footer-rp { background: var(--dark); color: var(--on-dark-2); posi
 .bus--sm i { width: 6px; height: 6px; border-radius: 1px; }
 .bus--sm::after { right: 3px; top: 5px; width: 5px; height: 6px; }
 .seatmap--convoy { flex-wrap: wrap; align-content: center; }
+/* the plan as a small chip on a vehicle photograph */
+.seatchip {
+  position: absolute; left: 14px; bottom: 14px; z-index: 1;
+  padding: 8px 10px; border-radius: 12px;
+  background: rgba(247, 244, 238, 0.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transform: translateY(4px); opacity: 0.92; transition: transform var(--med) var(--ease), opacity var(--med) var(--ease);
+}
+.fleet-card:hover .seatchip { transform: none; opacity: 1; }
+.seatchip .seatmap { padding: 0; height: auto; width: auto; }
+.seatchip .bus { border-width: 1.2px; }
 .fleet-media--type .fleet-type-l { position: absolute; left: 22px; bottom: 18px; margin: 0; }
 
 /* ---------- Statement (word-highlight) ---------- */
