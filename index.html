@@ -34,6 +34,8 @@
 
   <link rel="preload" as="image" href="assets/img/landing-page-1200.webp" imagesrcset="assets/img/landing-page-800.webp 800w, assets/img/landing-page-1200.webp 1200w" imagesizes="(max-width: 900px) 100vw, 55vw" />
   <link rel="stylesheet" href="css/main.css" />
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="js/moments/moments.js" /><link rel="modulepreload" href="js/moments/lib.js" />
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -201,6 +203,23 @@
     </nav>
   </div>
 
+  <!-- The line map: the page as a railway line that starts in Ahmedabad (wide screens) -->
+  <nav class="line-map" aria-label="Sections of this page">
+    <span class="line-map__track" aria-hidden="true"></span>
+    <span class="line-map__done" aria-hidden="true"></span>
+    <span class="line-map__car" aria-hidden="true"></span>
+    <ol>
+      <li data-st="home"><a href="#home"><span class="st-dot"></span><span class="st-name"><b>00</b>Ahmedabad</span></a></li>
+      <li data-st="fleet"><a href="#fleet"><span class="st-dot"></span><span class="st-name"><b>01</b>The fleet</span></a></li>
+      <li data-st="why"><a href="#why"><span class="st-dot"></span><span class="st-name"><b>02</b>Standards</span></a></li>
+      <li data-st="tours"><a href="#tours"><span class="st-dot"></span><span class="st-name"><b>03</b>Tours</span></a></li>
+      <li data-st="journey"><a href="#journey"><span class="st-dot"></span><span class="st-name"><b>04</b>A trip</span></a></li>
+      <li data-st="about"><a href="#about"><span class="st-dot"></span><span class="st-name"><b>05</b>Our story</span></a></li>
+      <li data-st="faq"><a href="#faq"><span class="st-dot"></span><span class="st-name"><b>06</b>Questions</span></a></li>
+      <li data-st="booking"><a href="#booking"><span class="st-dot"></span><span class="st-name"><b>07</b>Contact</span></a></li>
+    </ol>
+  </nav>
+
   <main id="main-content">
 
     <!-- ===== HERO ===== -->
@@ -279,7 +298,6 @@
 
     <!-- ===== FLEET ===== -->
     <section id="fleet" class="sec sec--alt" aria-labelledby="fleet-h">
-      <p class="v-label" aria-hidden="true"><b>01</b>The fleet</p>
       <div class="wrap">
         <div class="sec-head">
           <h2 class="sec-h2" id="fleet-h">The fleet, from 4 to 50 seats</h2>
@@ -332,11 +350,11 @@
             </div>
           </article>
 
-          <!-- Real photographs of Spectrum's mini bus and coach go here when the client supplies them -->
+          <!-- Seat plans stand in until Spectrum sends photographs of its own mini bus and coach -->
           <article class="fleet-card">
             <div class="fleet-media fleet-media--type" aria-hidden="true">
-              <p class="fleet-type-n">20&ndash;32</p>
-              <p class="fleet-type-l">seats</p>
+              <div class="seatmap" data-seats="32"></div>
+              <p class="fleet-type-l">Seat plan, 32 seats</p>
             </div>
             <div class="fleet-body">
               <h3 class="fleet-name">Mini bus</h3>
@@ -348,8 +366,8 @@
 
           <article class="fleet-card">
             <div class="fleet-media fleet-media--type" aria-hidden="true">
-              <p class="fleet-type-n">35&ndash;50</p>
-              <p class="fleet-type-l">seats</p>
+              <div class="seatmap" data-seats="50"></div>
+              <p class="fleet-type-l">Seat plan, 50 seats</p>
             </div>
             <div class="fleet-body">
               <h3 class="fleet-name">Coach</h3>
@@ -361,8 +379,8 @@
 
           <article class="fleet-card">
             <div class="fleet-media fleet-media--type" aria-hidden="true">
-              <p class="fleet-type-n">200+</p>
-              <p class="fleet-type-l">seats in one convoy</p>
+              <div class="seatmap seatmap--convoy" data-convoy="5"></div>
+              <p class="fleet-type-l">Five coaches, one plan</p>
             </div>
             <div class="fleet-body">
               <h3 class="fleet-name">Custom charter</h3>
@@ -377,7 +395,6 @@
 
     <!-- ===== WHY SPECTRUM ===== -->
     <section id="why" class="sec" aria-labelledby="why-h">
-      <p class="v-label" aria-hidden="true"><b>02</b>Standards</p>
       <div class="wrap">
         <div class="sec-head">
           <h2 class="sec-h2" id="why-h">What comes with every trip</h2>
@@ -386,22 +403,18 @@
 
         <div class="pillar-grid">
           <div class="pillar">
-            <p class="pillar-n" aria-hidden="true">01</p>
             <h3 class="pillar-title">Trained, verified drivers</h3>
             <p class="pillar-body">Uniformed, with a government ID card, a valid commercial licence and a training card with refresher dates. Briefed on your route before they leave.</p>
           </div>
           <div class="pillar">
-            <p class="pillar-n" aria-hidden="true">02</p>
             <h3 class="pillar-title">GPS and CCTV</h3>
             <p class="pillar-body">GPS on every vehicle and CCTV cameras in staff buses. Drivers are registered under Motor Transport Act 173/212.</p>
           </div>
           <div class="pillar">
-            <p class="pillar-n" aria-hidden="true">03</p>
             <h3 class="pillar-title">Billing you can check</h3>
             <p class="pillar-body">Corporate accounts get one GST invoice a month, with route-level detail. We ask for feedback after every job and act on it.</p>
           </div>
           <div class="pillar">
-            <p class="pillar-n" aria-hidden="true">04</p>
             <h3 class="pillar-title">A desk that picks up</h3>
             <p class="pillar-body">The operations desk runs 24 hours a day, 7 days a week. If anything changes on the road, you hear it from us first.</p>
           </div>
@@ -416,9 +429,16 @@
       </div>
     </section>
 
+    <!-- ===== STATEMENT (moment: word-highlight) ===== -->
+    <section class="sec statement" data-moment="word-highlight" aria-label="What we do">
+      <div class="wrap">
+        <p class="mo-wh__text">Since 2008 we have moved Ahmedabad. Staff to the plant before the first shift, families to the temple before the doors open, delegates to the hall before the lights go up. Your journey is our <strong>purpose.</strong></p>
+        <p class="statement-sign">Spectrum Tour &amp; Travel, Sarkhej</p>
+      </div>
+    </section>
+
     <!-- ===== TOURS ===== -->
     <section id="tours" class="sec sec--alt" aria-labelledby="tours-h">
-      <p class="v-label" aria-hidden="true"><b>03</b>Tours</p>
       <div class="wrap">
         <div class="sec-head">
           <h2 class="sec-h2" id="tours-h">Tours and pilgrimages from Ahmedabad</h2>
@@ -428,7 +448,7 @@
         <div class="route-grid">
           <a href="/chardham-yatra" class="route-card">
             <div class="route-media">
-              <img src="assets/img/chardham-yatra-800.webp"
+              <img style="view-transition-name: tour-chardham-yatra" src="assets/img/chardham-yatra-800.webp"
                    srcset="assets/img/chardham-yatra-400.webp 400w, assets/img/chardham-yatra-800.webp 800w, assets/img/chardham-yatra-1200.webp 1200w"
                    sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" width="800" height="533"
                    alt="Kedarnath temple under snow peaks" loading="lazy" />
@@ -440,7 +460,7 @@
           </a>
           <a href="/somnath-dwarka" class="route-card">
             <div class="route-media">
-              <img src="assets/img/somnath-dwarka-800.webp"
+              <img style="view-transition-name: tour-somnath-dwarka" src="assets/img/somnath-dwarka-800.webp"
                    srcset="assets/img/somnath-dwarka-400.webp 400w, assets/img/somnath-dwarka-800.webp 800w, assets/img/somnath-dwarka-1200.webp 1200w"
                    sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" width="800" height="533"
                    alt="Somnath temple on the sea at sunset" loading="lazy" />
@@ -452,7 +472,7 @@
           </a>
           <a href="/statue-of-unity" class="route-card">
             <div class="route-media">
-              <img src="assets/img/statue-of-unity-800.webp"
+              <img style="view-transition-name: tour-statue-of-unity" src="assets/img/statue-of-unity-800.webp"
                    srcset="assets/img/statue-of-unity-400.webp 400w, assets/img/statue-of-unity-800.webp 800w, assets/img/statue-of-unity-1200.webp 1200w"
                    sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" width="800" height="533"
                    alt="Statue of Unity above the Narmada at sunset" loading="lazy" />
@@ -462,6 +482,80 @@
             <p class="route-sub">Kevadia, the Narmada dam and the evening light show, about 3.5 hours away.</p>
             <span class="text-link">See the plan <span class="arrow" aria-hidden="true">&rarr;</span></span>
           </a>
+        </div>
+
+        <div class="board-wrap" data-board>
+          <div class="board-head">
+            <h3 class="board-h">Routes from Ahmedabad</h3>
+            <p class="board-season" data-season>Each route has its months. The board marks the ones that are good to travel now.</p>
+          </div>
+          <div class="board">
+            <table>
+              <caption>Popular routes from Ahmedabad with approximate road distance, driving time and the best months to go</caption>
+              <thead>
+                <tr><th scope="col">No.</th><th scope="col">Destination</th><th scope="col">Distance</th><th scope="col">By road</th><th scope="col">Best months</th><th scope="col">Now</th></tr>
+              </thead>
+              <tbody>
+                <tr data-months="1,2,3,4,5,6,7,8,9,10,11,12" data-name="the Statue of Unity">
+                  <td><span data-flap>01</span></td>
+                  <td><a class="row-link" href="/statue-of-unity"><span data-flap>Statue of Unity</span></a></td>
+                  <td><span data-flap>200 km</span></td>
+                  <td><span data-flap>3.5 h</span></td>
+                  <td><span data-flap>All year</span></td>
+                  <td><span class="now">Any time</span></td>
+                </tr>
+                <tr data-months="10,11,12,1,2,3" data-name="Somnath" data-off="From October">
+                  <td><span data-flap>02</span></td>
+                  <td><a class="row-link" href="/somnath-dwarka"><span data-flap>Somnath</span></a></td>
+                  <td><span data-flap>400 km</span></td>
+                  <td><span data-flap>5.5 h</span></td>
+                  <td><span data-flap>Oct to Mar</span></td>
+                  <td><span class="now">From October</span></td>
+                </tr>
+                <tr data-months="10,11,12,1,2,3" data-name="Dwarka" data-off="From October">
+                  <td><span data-flap>03</span></td>
+                  <td><a class="row-link" href="/somnath-dwarka"><span data-flap>Dwarka</span></a></td>
+                  <td><span data-flap>440 km</span></td>
+                  <td><span data-flap>7 h</span></td>
+                  <td><span data-flap>Oct to Mar</span></td>
+                  <td><span class="now">From October</span></td>
+                </tr>
+                <tr data-months="9,10,11,12,1,2,3" data-name="Udaipur" data-off="From September">
+                  <td><span data-flap>04</span></td>
+                  <td><a class="row-link" href="#booking"><span data-flap>Udaipur</span></a></td>
+                  <td><span data-flap>260 km</span></td>
+                  <td><span data-flap>4.5 h</span></td>
+                  <td><span data-flap>Sep to Mar</span></td>
+                  <td><span class="now">From September</span></td>
+                </tr>
+                <tr data-months="10,11,12,1,2,3" data-name="Jaipur" data-off="From October">
+                  <td><span data-flap>05</span></td>
+                  <td><a class="row-link" href="#booking"><span data-flap>Jaipur</span></a></td>
+                  <td><span data-flap>670 km</span></td>
+                  <td><span data-flap>11 h</span></td>
+                  <td><span data-flap>Oct to Mar</span></td>
+                  <td><span class="now">From October</span></td>
+                </tr>
+                <tr data-months="5,6,9,10" data-name="the Chardham Yatra" data-off="Opens in May">
+                  <td><span data-flap>06</span></td>
+                  <td><a class="row-link" href="/chardham-yatra"><span data-flap>Haridwar</span></a></td>
+                  <td><span data-flap>1150 km</span></td>
+                  <td><span data-flap>2 days</span></td>
+                  <td><span data-flap>May Jun Sep Oct</span></td>
+                  <td><span class="now">Opens in May</span></td>
+                </tr>
+                <tr data-months="1,2,3,4,5,6,7,8,9,10,11,12" data-name="">
+                  <td><span data-flap>07</span></td>
+                  <td><a class="row-link" href="#booking"><span data-flap>Mumbai Airport</span></a></td>
+                  <td><span data-flap>530 km</span></td>
+                  <td><span data-flap>9 h</span></td>
+                  <td><span data-flap>Daily</span></td>
+                  <td><span class="now">Any time</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="board-note">Distances and times are approximate, by road from Ahmedabad. Haridwar is the start of the Chardham Yatra.</p>
         </div>
 
         <div class="more-routes">
@@ -484,9 +578,40 @@
       </div>
     </section>
 
+    <!-- ===== ONE TRIP (moment: photo-chapters) ===== -->
+    <section id="journey" class="sec chapters" data-moment="photo-chapters" aria-labelledby="journey-h">
+      <div class="wrap mo-ph">
+        <div class="mo-ph__head">
+          <h2 class="sec-h2" id="journey-h">One trip, from the first call to the road home</h2>
+          <p class="sec-p">How a Chardham Yatra goes with us. Every trip runs the same way, whether it is a day at the Statue of Unity or a fortnight in the hills.</p>
+        </div>
+        <ol class="mo-ph__list">
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="assets/img/about-india-map-1200.webp" alt="A road map of India and a compass on a wooden desk" width="1200" height="1500" loading="lazy" /></figure>
+            <h3>The call</h3>
+            <p>You call or WhatsApp the desk with dates, group size and pace. A plan and a price come back within 24 hours.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="assets/img/tempo-traveller-1200.webp" alt="A white Tempo Traveller parked on a hill road" width="1200" height="900" loading="lazy" /></figure>
+            <h3>Before dawn</h3>
+            <p>The driver is at your gate early, in uniform, with the vehicle checked and the route briefed.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="assets/img/landing-page-1200.webp" alt="A coach on a winding mountain highway" width="1200" height="675" loading="lazy" /></figure>
+            <h3>On the road</h3>
+            <p>GPS on the vehicle and the desk on call day and night. Stops for meals and rest are planned, not guessed.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="assets/img/chardham-yatra-1200.webp" alt="Kedarnath temple under snow peaks" width="1200" height="800" loading="lazy" /></figure>
+            <h3>Darshan, then home</h3>
+            <p>The driver waits while you visit. The road back is already planned, and the desk checks in until you are home.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ===== ABOUT ===== -->
     <section id="about" class="sec" aria-labelledby="about-h">
-      <p class="v-label" aria-hidden="true"><b>04</b>Our story</p>
       <div class="wrap about-grid">
         <div class="about-photo">
           <img src="assets/img/about-india-map-1200.webp"
@@ -515,7 +640,6 @@
 
     <!-- ===== FAQ ===== -->
     <section id="faq" class="sec sec--alt" aria-labelledby="faq-h">
-      <p class="v-label" aria-hidden="true"><b>05</b>Questions</p>
       <div class="wrap faq-grid">
         <div>
           <h2 class="sec-h2" id="faq-h">Questions before you book</h2>
@@ -562,7 +686,6 @@
 
     <!-- ===== BOOKING ===== -->
     <section id="booking" class="sec" aria-labelledby="booking-h">
-      <p class="v-label" aria-hidden="true"><b>06</b>Contact</p>
       <div class="wrap">
         <div class="sec-head">
           <h2 class="sec-h2" id="booking-h">Get a quote for your trip</h2>
@@ -714,5 +837,7 @@
   </div>
 
   <script src="js/main.js" defer></script>
+  <script src="js/journey.js" defer></script>
+  <script type="module" src="js/moments/moments.js"></script>
 </body>
 </html>

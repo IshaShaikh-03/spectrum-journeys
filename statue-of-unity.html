@@ -92,7 +92,7 @@
     <section class="rp-hero">
       <div class="rp-hero-inner">
       <div class="rp-hero-bg">
-        <img src="assets/img/statue-of-unity-1200.webp"
+        <img style="view-transition-name: tour-statue-of-unity" src="assets/img/statue-of-unity-1200.webp"
              srcset="assets/img/statue-of-unity-800.webp 800w, assets/img/statue-of-unity-1200.webp 1200w"
              sizes="100vw"
              alt="Statue of Unity, Kevadia, Gujarat"
@@ -105,6 +105,19 @@
         <a href="/#booking" class="rp-cta">Get a quote</a>
       </div>
       </div>
+    </section>
+
+    <!-- The route as a line of stations -->
+    <section class="stops-sec" aria-labelledby="stops-h">
+      <h2 class="stops-h" id="stops-h">The same-day route</h2>
+      <ol class="stops">
+        <li class="stop"><p class="stop-name">Ahmedabad</p><p class="stop-note">About 6:00 am</p></li>
+        <li class="stop"><p class="stop-name">Kevadia</p><p class="stop-note">About 9:30 am</p></li>
+        <li class="stop"><p class="stop-name">Valley of Flowers</p><p class="stop-note">Late morning</p></li>
+        <li class="stop"><p class="stop-name">Sardar Sarovar Dam</p><p class="stop-note">Afternoon</p></li>
+        <li class="stop"><p class="stop-name">Light show</p><p class="stop-note">Evening</p></li>
+        <li class="stop"><p class="stop-name">Ahmedabad</p><p class="stop-note">Late evening</p></li>
+      </ol>
     </section>
 
     <!-- Content -->
@@ -241,5 +254,6 @@
   </div>
 
   <script src="js/main.js" defer></script>
+  <script src="js/journey.js" defer></script>
 </body>
 </html>

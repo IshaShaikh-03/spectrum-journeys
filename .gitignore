@@ -34,3 +34,6 @@ backup/
 # Vercel
 .vercel/
 .vercelignore
+
+# Design skill working files
+.taste-skill/

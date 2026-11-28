@@ -55,7 +55,9 @@ So the design borrows from Japanese editorial restraint rather than a tourism te
 ## How it's built
 
 - **No framework, no build step.** `index.html`, `css/main.css` and `js/main.js`, served as they are. The only tooling is `scripts/convert-images.mjs`, which uses sharp to turn the source PNGs into 400, 800 and 1200 px WebP files for `srcset`.
-- **Quiet motion.** The hero enters once on load; links, cards and photos answer the pointer. Nothing fades in on scroll, and everything rests under reduced motion.
+- **A journey, not a template.** On wide screens the page is drawn as a railway line in the left margin: it starts at Ahmedabad, every section is a station, and a vermilion carriage rides it as you scroll (`js/journey.js`). Tours sit on a split-flap routes board that marks what is in season this month; vehicles without photos show their seat plan, filling seat by seat; each tour page draws its route as a line of stations; in Chrome, a tour photo morphs into its page (View Transitions).
+- **Two scroll moments** from the design kit (`js/moments/`): a statement that darkens word by word, and one trip told in four photographs that wipe up from the foot.
+- **Quiet everywhere else.** The hero enters once on load (words rise, the photo is uncovered, the seal stamps); links, cards and photos answer the pointer. Under reduced motion everything rests in its finished state.
 - **Facts that keep themselves current.** The years since 11 November 2008 and the footer year are worked out in `js/main.js`, so the site never says "16 years" again.
 - **Enquiries through Formspree.** The form posts to Formspree, which emails the office, so the site has no server to run.
 - **Search and AI readers.** `TravelAgency`, `LocalBusiness`, `FAQPage` and service offers in JSON-LD, Open Graph and Twitter cards, a sitemap, a `robots.txt` that welcomes search and answer engines but turns away training-only scrapers, and an `llms.txt` with the company facts.
@@ -97,6 +99,8 @@ statue-of-unity.html
 404.html
 css/main.css               every style
 js/main.js                 menu, nav state, years since 2008, the enquiry form
+js/journey.js              hero words, line map, routes board, seat plans, tour stops
+js/moments/                the two scroll moments (photo chapters, statement)
 assets/img/                photos (PNG sources and WebP sizes) and the brand marks
 sitemap.xml robots.txt llms.txt site.webmanifest
 vercel.json .htaccess      clean URLs on Vercel and Apache
