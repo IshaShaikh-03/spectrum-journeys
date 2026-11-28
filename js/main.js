@@ -138,3 +138,31 @@ if (form) {
     }
   });
 }
+
+// ── Wheel glide ──
+// With Windows' animation effects off, Chromium drops its own wheel smoothing and each notch jumps the
+// page 100 px. A stepped wheel (notches in multiples of 120) gets an eased glide instead. Trackpads and
+// touch are already smooth and are left alone.
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let goal = null, raf = 0, last = 0;
+  const clampY = y => Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
+  const glide = t => {
+    const dt = Math.min(48, t - last); last = t;
+    const y = window.scrollY;
+    const next = y + (goal - y) * (1 - Math.exp(-dt / 90));
+    if (Math.abs(goal - next) < 0.6) { window.scrollTo({ top: goal, behavior: 'instant' }); goal = null; raf = 0; return; }
+    window.scrollTo({ top: next, behavior: 'instant' });
+    raf = requestAnimationFrame(glide);
+  };
+  const stop = () => { goal = null; cancelAnimationFrame(raf); raf = 0; };
+  window.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.shiftKey || !e.deltaY || e.wheelDeltaY % 120 !== 0) return;
+    if (e.target.closest && e.target.closest('.board, textarea, select')) return;
+    e.preventDefault();
+    goal = clampY((goal === null ? window.scrollY : goal) + e.deltaY * 1.1);
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(glide); }
+  }, { passive: false });
+  window.addEventListener('keydown', stop);
+  window.addEventListener('pointerdown', stop);
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href^="#"], a[href^="/#"]')) stop(); });
+}

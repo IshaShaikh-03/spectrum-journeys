@@ -3,7 +3,7 @@
 // Every piece shows its finished state without script and under reduced motion.
 
 (function () {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = false;   // motion always runs, whatever the OS setting
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   const onceInView = (el, fn, margin = '0px 0px -15% 0px') => {
@@ -200,6 +200,92 @@
     const cellsL = [...wall.children];
     if (reduced) cellsL.forEach(c => c.classList.add('is-lit'));
     else onceInView(wall, () => cellsL.forEach((c, i) => setTimeout(() => c.classList.add('is-lit'), 150 + i * 110)));
+  }
+
+
+  // ── Split headings: every section heading rises word by word as it enters ──
+  const splitWords = (el, start = 0) => {
+    let wi = start;
+    const walk = node => {
+      [...node.childNodes].forEach(child => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+            const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--wi', wi++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== 'EM') walk(child);
+      });
+    };
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    walk(el);
+  };
+
+  // ── Reveal: sections come up gently as they scroll in, once ──
+  const below = el => el.getBoundingClientRect().top > window.innerHeight * 0.92;
+  const groups = [
+    ['.sec-h2', 'split'], ['.sec-head .sec-p', ''], ['.aud-card', 'photo'], ['.fleet-card', ''], ['.pillar', ''],
+    ['.stats', ''], ['.route-card', ''], ['.board-wrap', ''], ['.more-routes > div', ''], ['.tour-row', ''],
+    ['.about-photo', 'photo'], ['.about-text > .sec-p', ''], ['.about-creds', ''], ['.faq-item', ''], ['.desk-card', ''],
+    ['.form', ''], ['.contact-block', ''], ['.statement-sign', ''], ['.stops-sec', ''],
+    ['.rp-main > *', ''], ['.rp-sidebar-card', ''], ['.footer-grid > *', '']
+  ];
+  const targets = [];
+  groups.forEach(([sel, kind]) => {
+    document.querySelectorAll(sel).forEach(el => {
+      if (el.closest('[data-moment="photo-chapters"]') && kind === 'split') return;   // the chapters moment moves its own heading
+      if (!below(el)) return;   // what is on screen at load stays put
+      if (kind === 'split') { splitWords(el); el.classList.add('split-h'); }
+      if (kind === 'photo') el.classList.add('rv--photo');
+      const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.matches(sel)) : [el];
+      el.style.setProperty('--d', (Math.max(0, sibs.indexOf(el)) % 4) * 90 + 'ms');
+      el.classList.add('rv');
+      targets.push(el);
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    const rio = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('rv-in'); rio.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach(t => rio.observe(t));
+  } else targets.forEach(t => t.classList.add('rv-in'));
+  // Catch-all for fast jumps (a scrollbar drag, an anchor link): anything already above the screen's foot shows.
+  let rvTick = false;
+  const sweep = () => {
+    rvTick = false;
+    const foot = window.innerHeight * 0.95;
+    targets.forEach(t => { if (!t.classList.contains('rv-in') && t.getBoundingClientRect().top < foot) t.classList.add('rv-in'); });
+  };
+  window.addEventListener('scroll', () => { if (!rvTick) { rvTick = true; setTimeout(() => requestAnimationFrame(sweep), 120); } }, { passive: true });
+
+  // ── Counts: the numbers in the stats strip run up when they come into view ──
+  const stats = document.querySelector('.stats');
+  if (stats) {
+    const runs = [...stats.querySelectorAll('.stat-n')].map(n => {
+      const span = n.querySelector('[data-years]');
+      const host = span || n.firstChild;
+      if (!host) return null;
+      const text = host.textContent;
+      const m = text.match(/^([\d,]+)/);
+      if (!m || /\//.test(n.textContent)) return null;
+      const goal = Number(m[1].replace(/,/g, '')); const rest = text.slice(m[1].length); const comma = m[1].includes(',');
+      return { host, goal, rest, comma };
+    }).filter(Boolean);
+    const fmt = (v, comma) => comma ? v.toLocaleString('en-IN') : String(v);
+    runs.forEach(r => { r.host.textContent = '0' + r.rest; });
+    onceInView(stats, () => {
+      const t0 = performance.now(), dur = 1600;
+      const step = t => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        runs.forEach(r => { r.host.textContent = fmt(Math.round(r.goal * e), r.comma) + r.rest; });
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
   }
 
   // ── Tour pages: the route draws itself as a line of stations ──
