@@ -28,7 +28,7 @@
 
 Spectrum sells reliable movement: daily staff transport and executive cabs for companies like Mitsubishi Electric, Nestlé and Tata, and organised pilgrimage and leisure trips for families and groups. The site has two readers. A corporate travel desk wants proof (the fleet, the compliance numbers, the clients already served) and a fast way to ask for a quote. A family planning Chardham wants to see the vehicle and talk to a person.
 
-So the design is calm and editorial rather than a tourism template: deep ink, warm cream and gold, with the rainbow of the Spectrum logo used once as a thin accent. Every section ends in a call, a WhatsApp chat or the enquiry form.
+So the design borrows from Japanese editorial restraint rather than a tourism template: warm washi-paper grounds, sumi-black type set in a Mincho serif, sharp edges, wide margins (ma) and section names set vertically in the margin. One vermilion hanko-style seal marks the founding year. The black script logo and its rainbow come from Spectrum's business cards; the rainbow appears once, as a hairline at the top of the page. The photographs carry the colour. Every section ends in a call, a WhatsApp chat or the enquiry form, and on phones a call and WhatsApp bar stays at the bottom of the screen.
 
 ## Screenshots
 
@@ -55,7 +55,8 @@ So the design is calm and editorial rather than a tourism template: deep ink, wa
 ## How it's built
 
 - **No framework, no build step.** `index.html`, `css/main.css` and `js/main.js`, served as they are. The only tooling is `scripts/convert-images.mjs`, which uses sharp to turn the source PNGs into 400, 800 and 1200 px WebP files for `srcset`.
-- **Motion with plain JavaScript.** Sections reveal on scroll with an `IntersectionObserver`, and the custom cursor only runs on devices with a fine pointer.
+- **Quiet motion.** The hero enters once on load; links, cards and photos answer the pointer. Nothing fades in on scroll, and everything rests under reduced motion.
+- **Facts that keep themselves current.** The years since 11 November 2008 and the footer year are worked out in `js/main.js`, so the site never says "16 years" again.
 - **Enquiries through Formspree.** The form posts to Formspree, which emails the office, so the site has no server to run.
 - **Search and AI readers.** `TravelAgency`, `LocalBusiness`, `FAQPage` and service offers in JSON-LD, Open Graph and Twitter cards, a sitemap, a `robots.txt` that welcomes search and answer engines but turns away training-only scrapers, and an `llms.txt` with the company facts.
 - **Clean addresses.** `vercel.json` serves `/chardham-yatra` and the other routes without `.html`, and `.htaccess` does the same on Apache hosting.
@@ -64,8 +65,8 @@ So the design is calm and editorial rather than a tourism template: deep ink, wa
 | Layer | Choice |
 |---|---|
 | Markup | Semantic HTML5 |
-| Style | One CSS file with custom properties: ink, cream, gold, and a rainbow accent |
-| Type | Geologica for display, Epilogue for UI, Source Serif 4 for reading |
+| Style | One CSS file with custom properties: washi paper, sumi ink, one vermilion seal, the logo's rainbow as a hairline |
+| Type | Shippori Mincho for headings, Zen Kaku Gothic New for text and UI |
 | Script | Vanilla JavaScript, no dependencies |
 | Forms | Formspree |
 | Images | WebP in three sizes, made with sharp |
@@ -89,12 +90,13 @@ To refresh the README images: `python scripts/readme-shots.py` (Python with Play
 
 ```text
 index.html                 the one-page site
-chardham-yatra.html        route pages (served at /chardham-yatra, /somnath-dwarka, /statue-of-unity)
+chardham-yatra.html        tour pages (served at /chardham-yatra, /somnath-dwarka, /statue-of-unity;
+                           the old /route-* addresses redirect permanently)
 somnath-dwarka.html
 statue-of-unity.html
 404.html
 css/main.css               every style
-js/main.js                 reveals, menu, cursor, the enquiry form
+js/main.js                 menu, nav state, years since 2008, the enquiry form
 assets/img/                photos (PNG sources and WebP sizes) and the brand marks
 sitemap.xml robots.txt llms.txt site.webmanifest
 vercel.json .htaccess      clean URLs on Vercel and Apache

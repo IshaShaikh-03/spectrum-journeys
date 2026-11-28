@@ -2,18 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/statue-of-unity",
-      "destination": "/route-statue-of-unity.html"
-    },
-    {
-      "source": "/chardham-yatra",
-      "destination": "/route-chardham-yatra.html"
-    },
-    {
-      "source": "/somnath-dwarka",
-      "destination": "/route-somnath-dwarka.html"
-    }
+  "redirects": [
+    { "source": "/route-chardham-yatra", "destination": "/chardham-yatra", "permanent": true },
+    { "source": "/route-somnath-dwarka", "destination": "/somnath-dwarka", "permanent": true },
+    { "source": "/route-statue-of-unity", "destination": "/statue-of-unity", "permanent": true },
+    { "source": "/route-chardham-yatra.html", "destination": "/chardham-yatra", "permanent": true },
+    { "source": "/route-somnath-dwarka.html", "destination": "/somnath-dwarka", "permanent": true },
+    { "source": "/route-statue-of-unity.html", "destination": "/statue-of-unity", "permanent": true }
   ]
 }

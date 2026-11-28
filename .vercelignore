@@ -22,3 +22,6 @@ package-lock.json
 
 # README images
 docs/
+
+# Full-size photo sources (the site loads the WebP sizes)
+assets/img/*.png

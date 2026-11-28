@@ -9,10 +9,11 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)/$ /$1 [L,R=301]
 
-# Clean URL rewrites — serve .html files at slug paths
-RewriteRule ^chardham-yatra/?$       /route-chardham-yatra.html  [L]
-RewriteRule ^somnath-dwarka/?$       /route-somnath-dwarka.html  [L]
-RewriteRule ^statue-of-unity/?$      /route-statue-of-unity.html [L]
+# Old tour addresses move permanently to the clean ones
+RewriteRule ^route-(chardham-yatra|somnath-dwarka|statue-of-unity)(\.html)?$ /$1 [L,R=301]
+
+# Clean URLs: serve the .html file at its slug
+RewriteRule ^(chardham-yatra|somnath-dwarka|statue-of-unity)/?$ /$1.html [L]
 
 # Custom 404
 ErrorDocument 404 /404.html
