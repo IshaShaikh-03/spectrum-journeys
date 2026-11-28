@@ -45,14 +45,22 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.spectrumtourandtravels.in/" },
-      { "@type": "ListItem", "position": 2, "name": "Tour Packages", "item": "https://www.spectrumtourandtravels.in/#tours" },
+      { "@type": "ListItem", "position": 2, "name": "Tour Packages", "item": "https://www.spectrumtourandtravels.in/tours" },
       { "@type": "ListItem", "position": 3, "name": "Chardham Yatra from Ahmedabad", "item": "https://www.spectrumtourandtravels.in/chardham-yatra" }
     ]
   }
   </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NDB969YNLG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NDB969YNLG');
+  </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Nav -->
   <nav id="main-nav" aria-label="Main navigation">
@@ -60,13 +68,12 @@
       <img src="assets/img/brand/logo-black-sm.png" alt="Spectrum Tours &amp; Travels" width="358" height="120" />
     </a>
     <ul class="nav-links" role="list">
-      <li><a href="/#fleet">Fleet</a></li>
-      <li><a href="/#tours">Tours</a></li>
-      <li><a href="/#why">Why us</a></li>
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#booking">Contact</a></li>
+      <li><a href="/fleet">Fleet</a></li>
+      <li><a href="/tours" aria-current="page">Tours</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
-    <a href="/#booking" class="nav-book">Get a quote</a>
+    <a href="/contact" class="nav-book">Get a quote</a>
     <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mob-menu">
       <span></span><span></span><span></span>
     </button>
@@ -77,14 +84,12 @@
     <button class="mob-close" id="mob-close-btn" type="button" aria-label="Close menu">Close</button>
     <nav aria-label="Mobile navigation">
       <a href="/" data-mob>Home</a>
-      <a href="/#fleet" data-mob>Fleet</a>
-      <a href="/#tours" data-mob>Tours</a>
-      <a href="/#why" data-mob>Why us</a>
-      <a href="/#about" data-mob>About</a>
-      <a href="/#booking" data-mob>Contact</a>
+      <a href="/fleet" data-mob>Fleet</a>
+      <a href="/tours" data-mob aria-current="page">Tours</a>
+      <a href="/about" data-mob>About</a>
+      <a href="/contact" data-mob>Contact</a>
     </nav>
   </div>
-
 
   <main id="main-content">
 
@@ -102,7 +107,7 @@
         <p class="rp-eyebrow">Spiritual Pilgrimage</p>
         <h1 class="rp-h1">Chardham Yatra<br/><em>from Ahmedabad</em></h1>
         <p class="rp-sub">Yamunotri · Gangotri · Kedarnath · Badrinath</p>
-        <a href="/#booking" class="rp-cta">Get a quote</a>
+        <a href="/contact" class="rp-cta">Get a quote</a>
       </div>
       </div>
     </section>
@@ -173,7 +178,7 @@
               <li>Group size and special requirements</li>
             </ul>
             <p class="rp-sidebar-note">We recommend booking at least 1 to 2 months in advance during Yatra season.</p>
-            <a href="/#booking" class="rp-sidebar-btn">Request a Quote</a>
+            <a href="/contact" class="rp-sidebar-btn">Request a Quote</a>
             <a href="https://wa.me/916356793922" class="rp-sidebar-wa" target="_blank" rel="noopener noreferrer">WhatsApp us instead</a>
           </div>
         </aside>
@@ -193,10 +198,10 @@
       <div>
         <p class="foot-col-h">Spectrum</p>
         <ul class="foot-links" role="list">
-          <li><a href="/#fleet">The fleet</a></li>
-          <li><a href="/#why">Why Spectrum</a></li>
-          <li><a href="/#about">Our story</a></li>
-          <li><a href="/#faq">Questions</a></li>
+          <li><a href="/fleet">The fleet</a></li>
+          <li><a href="/fleet#standards">Our standards</a></li>
+          <li><a href="/about">Our story</a></li>
+          <li><a href="/contact#faq">Questions</a></li>
         </ul>
       </div>
       <div>
@@ -205,10 +210,10 @@
           <li><a href="/chardham-yatra">Chardham Yatra</a></li>
           <li><a href="/somnath-dwarka">Somnath and Dwarka</a></li>
           <li><a href="/statue-of-unity">Statue of Unity</a></li>
-          <li><a href="/#tours">More routes</a></li>
+          <li><a href="/tours">All routes</a></li>
         </ul>
       </div>
-      <div>
+      <div class="foot-contact">
         <p class="foot-col-h">Contact</p>
         <ul class="foot-links" role="list">
           <li><a href="tel:+916356793922">+91 63567 93922</a></li>
@@ -224,6 +229,7 @@
     </div>
   </footer>
 
+  <!-- Phone: call and WhatsApp always in reach -->
   <div class="mob-bar">
     <a href="tel:+916356793922">Call the desk</a>
     <a href="https://wa.me/916356793922" target="_blank" rel="noopener noreferrer">WhatsApp</a>

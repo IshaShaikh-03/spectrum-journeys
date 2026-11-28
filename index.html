@@ -28,11 +28,13 @@
   <meta name="indexnow-key" content="b9e4c7d1a2f053e8612d4b7c9a0f3e52" />
 
   <!-- Fonts: Montserrat + Amsterdam Laviera, self-hosted (css/main.css) -->
-  <link rel="preload" href="assets/fonts/montserrat-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/montserrat-500.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/amsterdam-laviera.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="preload" as="image" href="assets/img/hero-coach-900.webp" imagesrcset="assets/img/hero-coach-600.webp 600w, assets/img/hero-coach-900.webp 900w, assets/img/hero-coach-1122.webp 1122w" imagesizes="(max-width: 900px) 100vw, 45vw" />
+  <script>/* old one-page links (/#fleet, /#booking ...) now live on their own pages */
+  (function(){var m={'#fleet':'/fleet','#why':'/fleet#standards','#tours':'/tours','#journey':'/about#journey','#about':'/about','#faq':'/contact#faq','#booking':'/contact'};var t=m[location.hash];if(t)location.replace(t);})();</script>
   <link rel="stylesheet" href="css/main.css" />
   <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
   <link rel="modulepreload" href="js/moments/moments.js" /><link rel="modulepreload" href="js/moments/lib.js" />
@@ -117,50 +119,6 @@
     "inLanguage": "en-IN"
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How far ahead should I book a Chardham Yatra?",
-        "acceptedAnswer": { "@type": "Answer", "text": "One to two months ahead, and earlier for the April to June peak. Hill routes need specialist drivers and particular vehicle sizes, so early booking secures the right combination for your group." }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you run vehicles outside Ahmedabad and Gujarat?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vehicles leave from Ahmedabad for outstation trips anywhere in India, and we plan multi-city routes across Rajasthan, Kerala, Himachal Pradesh, Ladakh and more." }
-      },
-      {
-        "@type": "Question",
-        "name": "How do you keep passengers safe?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Every vehicle has GPS and staff buses have CCTV cameras. Drivers are uniformed, carry government ID cards and valid commercial licences, and are registered under Motor Transport Act 173/212. The operations desk runs 24/7." }
-      },
-      {
-        "@type": "Question",
-        "name": "Can you arrange an airport transfer at short notice?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Same-day airport transfers are possible when a vehicle is free. For regular corporate airport runs, a monthly account gives you priority scheduling. We cover Ahmedabad airport and can arrange transfers to and from Mumbai and Delhi." }
-      },
-      {
-        "@type": "Question",
-        "name": "What do you offer for large groups?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Mini buses from 20 to 32 seats, coaches from 35 to 50 seats, and multi-vehicle combinations. For conferences or pilgrimages of 200 people or more we run a convoy of coaches with a route manager." }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you offer monthly corporate billing?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Corporate accounts get one GST invoice a month with route-level detail and a named account manager. GST No. 24AYYPS9396M1ZW." }
-      },
-      {
-        "@type": "Question",
-        "name": "Can we hire the Urbania for a wedding?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Urbania (13 to 17 seats) is available for weddings, engagements, baraat convoys and private events. Book 7 to 14 days ahead for wedding dates." }
-      }
-    ]
-  }
-  </script>
-
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NDB969YNLG"></script>
   <script>
@@ -175,17 +133,16 @@
 
   <!-- Nav -->
   <nav id="main-nav" aria-label="Main navigation">
-    <a href="#home" class="nav-logo" aria-label="Spectrum Tour &amp; Travel, back to top">
+    <a href="/" class="nav-logo" aria-label="Spectrum Tour &amp; Travel home">
       <img src="assets/img/brand/logo-black-sm.png" alt="Spectrum Tours &amp; Travels" width="358" height="120" />
     </a>
     <ul class="nav-links" role="list">
-      <li><a href="#fleet">Fleet</a></li>
-      <li><a href="#tours">Tours</a></li>
-      <li><a href="#why">Why us</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#booking">Contact</a></li>
+      <li><a href="/fleet">Fleet</a></li>
+      <li><a href="/tours">Tours</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
-    <a href="#booking" class="nav-book">Get a quote</a>
+    <a href="/contact" class="nav-book">Get a quote</a>
     <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mob-menu">
       <span></span><span></span><span></span>
     </button>
@@ -195,28 +152,25 @@
   <div id="mob-menu" role="dialog" aria-modal="true" aria-label="Menu">
     <button class="mob-close" id="mob-close-btn" type="button" aria-label="Close menu">Close</button>
     <nav aria-label="Mobile navigation">
-      <a href="#fleet"   data-mob>Fleet</a>
-      <a href="#tours"   data-mob>Tours</a>
-      <a href="#why"     data-mob>Why us</a>
-      <a href="#about"   data-mob>About</a>
-      <a href="#booking" data-mob>Contact</a>
+      <a href="/" data-mob aria-current="page">Home</a>
+      <a href="/fleet" data-mob>Fleet</a>
+      <a href="/tours" data-mob>Tours</a>
+      <a href="/about" data-mob>About</a>
+      <a href="/contact" data-mob>Contact</a>
     </nav>
   </div>
 
-  <!-- The line map: the page as a railway line that starts in Ahmedabad (wide screens) -->
-  <nav class="line-map" aria-label="Sections of this page">
+  <!-- The line map: the site as a railway line that starts in Ahmedabad, one station per page (wide screens) -->
+  <nav class="line-map" data-site aria-label="Pages of this site">
     <span class="line-map__track" aria-hidden="true"></span>
     <span class="line-map__done" aria-hidden="true"></span>
     <span class="line-map__car" aria-hidden="true"></span>
     <ol>
-      <li data-st="home"><a href="#home"><span class="st-dot"></span><span class="st-name"><b>00</b>Ahmedabad</span></a></li>
-      <li data-st="fleet"><a href="#fleet"><span class="st-dot"></span><span class="st-name"><b>01</b>The fleet</span></a></li>
-      <li data-st="why"><a href="#why"><span class="st-dot"></span><span class="st-name"><b>02</b>Standards</span></a></li>
-      <li data-st="tours"><a href="#tours"><span class="st-dot"></span><span class="st-name"><b>03</b>Tours</span></a></li>
-      <li data-st="journey"><a href="#journey"><span class="st-dot"></span><span class="st-name"><b>04</b>A trip</span></a></li>
-      <li data-st="about"><a href="#about"><span class="st-dot"></span><span class="st-name"><b>05</b>Our story</span></a></li>
-      <li data-st="faq"><a href="#faq"><span class="st-dot"></span><span class="st-name"><b>06</b>Questions</span></a></li>
-      <li data-st="booking"><a href="#booking"><span class="st-dot"></span><span class="st-name"><b>07</b>Contact</span></a></li>
+      <li data-page="home" class="is-current"><a href="/" aria-current="page"><span class="st-dot"></span><span class="st-name"><b>00</b>Ahmedabad</span></a></li>
+      <li data-page="fleet"><a href="/fleet"><span class="st-dot"></span><span class="st-name"><b>01</b>The fleet</span></a></li>
+      <li data-page="tours"><a href="/tours"><span class="st-dot"></span><span class="st-name"><b>02</b>Tours</span></a></li>
+      <li data-page="about"><a href="/about"><span class="st-dot"></span><span class="st-name"><b>03</b>Our story</span></a></li>
+      <li data-page="contact"><a href="/contact"><span class="st-dot"></span><span class="st-name"><b>04</b>Contact</span></a></li>
     </ol>
   </nav>
 
@@ -239,7 +193,7 @@
           <h1 class="hero-h1" id="hero-h1">Staff transport and group travel from Ahmedabad. <em>Since 2008.</em></h1>
           <p class="hero-sub">Daily cabs and staff buses for companies like Mitsubishi Electric, Nestl&eacute; and Tata. Pilgrimages and holidays for families and groups, anywhere in India.</p>
           <div class="hero-btns">
-            <a href="#booking" class="btn-solid">Get a quote</a>
+            <a href="/contact" class="btn-solid">Get a quote</a>
             <a href="https://wa.me/916356793922" class="btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
           </div>
           <dl class="hero-facts">
@@ -285,7 +239,7 @@
     <!-- ===== SERVICES ===== -->
     <section id="services" class="sec" aria-label="Corporate and leisure travel">
       <div class="wrap aud-grid">
-        <a href="#booking" class="aud-card">
+        <a href="/contact?type=corporate#quote" class="aud-card">
           <img src="assets/img/corporate-900.webp"
                srcset="assets/img/corporate-600.webp 600w, assets/img/corporate-900.webp 900w, assets/img/corporate-1122.webp 1122w"
                sizes="(max-width: 900px) 100vw, 50vw" width="1122" height="1402"
@@ -294,7 +248,7 @@
           <p class="aud-p">Staff buses, executive cabs and airport runs on a monthly account. One GST invoice with route-level detail, and a named manager who answers the phone.</p>
           <span class="aud-link">Get a corporate quote <span class="arrow" aria-hidden="true">&rarr;</span></span>
         </a>
-        <a href="#tours" class="aud-card">
+        <a href="/tours" class="aud-card">
           <img src="assets/img/leisure-900.webp"
                srcset="assets/img/leisure-600.webp 600w, assets/img/leisure-900.webp 900w, assets/img/leisure-1122.webp 1122w"
                sizes="(max-width: 900px) 100vw, 50vw" width="1122" height="1402"
@@ -306,141 +260,48 @@
       </div>
     </section>
 
-    <!-- ===== FLEET ===== -->
-    <section id="fleet" class="sec sec--alt" aria-labelledby="fleet-h">
+    <!-- ===== FLEET (the short version; the whole fleet is on /fleet) ===== -->
+    <section id="fleet-strip" class="sec sec--alt" aria-labelledby="fleet-h">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="sec-h2" id="fleet-h">The fleet, from 4 to 50 seats</h2>
-          <p class="sec-p">Every vehicle is air-conditioned, GPS-tracked and driven by a uniformed driver. Tell us the group size and the route, and we send the right one.</p>
-        </div>
-
-        <div class="fleet-grid">
-          <article class="fleet-card">
-            <div class="fleet-media">
-              <img src="assets/img/fleet-suv-800.webp"
-                   srcset="assets/img/fleet-suv-480.webp 480w, assets/img/fleet-suv-800.webp 800w, assets/img/fleet-suv-1200.webp 1200w"
-                   sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" width="800" height="600"
-                   alt="A white Toyota Innova Crysta parked by a pale wall" loading="lazy" />
-            </div>
-            <div class="fleet-body">
-              <h3 class="fleet-name">Sedan and SUV</h3>
-              <p class="fleet-seats">4 to 7 seats</p>
-              <p class="fleet-desc">Innova Crysta and premium sedans for executives, airport runs and corporate daily hire.</p>
-              <a href="#booking" class="text-link" data-vehicle="sedan">Request this vehicle <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-
-          <article class="fleet-card">
-            <div class="fleet-media">
-              <img src="assets/img/fleet-tempo-800.webp"
-                   srcset="assets/img/fleet-tempo-480.webp 480w, assets/img/fleet-tempo-800.webp 800w, assets/img/fleet-tempo-1200.webp 1200w"
-                   sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" width="800" height="600"
-                   alt="A white Force Tempo Traveller parked by a pale wall" loading="lazy" />
-            </div>
-            <div class="fleet-body">
-              <h3 class="fleet-name">Tempo Traveller</h3>
-              <p class="fleet-seats">9 to 14 seats</p>
-              <p class="fleet-desc">AC Force Travellers with room for luggage, driven by drivers who know both highways and hill routes.</p>
-              <a href="#booking" class="text-link" data-vehicle="tempo">Request this vehicle <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-
-          <article class="fleet-card">
-            <div class="fleet-media">
-              <img src="assets/img/fleet-urbania-800.webp"
-                   srcset="assets/img/fleet-urbania-480.webp 480w, assets/img/fleet-urbania-800.webp 800w, assets/img/fleet-urbania-1200.webp 1200w"
-                   sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" width="800" height="600"
-                   alt="A white Force Urbania parked by a pale wall" loading="lazy" />
-            </div>
-            <div class="fleet-body">
-              <h3 class="fleet-name">Urbania</h3>
-              <p class="fleet-seats">13 to 17 seats</p>
-              <p class="fleet-desc">Push-back seats, curtains and a quiet cabin for delegations, weddings and premium pilgrimages.</p>
-              <a href="#booking" class="text-link" data-vehicle="urbania">Request this vehicle <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-
-          <article class="fleet-card">
-            <div class="fleet-media">
-              <img src="assets/img/fleet-minibus-800.webp"
-                   srcset="assets/img/fleet-minibus-480.webp 480w, assets/img/fleet-minibus-800.webp 800w, assets/img/fleet-minibus-1200.webp 1200w"
-                   sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" width="800" height="600"
-                   alt="A white Tata mini bus parked by a pale wall" loading="lazy" />
-              <div class="seatchip" aria-hidden="true"><div class="seatmap" data-seats="32" data-small="1"></div></div>
-            </div>
-            <div class="fleet-body">
-              <h3 class="fleet-name">Mini bus</h3>
-              <p class="fleet-seats">20 to 32 seats</p>
-              <p class="fleet-desc">Reclining AC seats for team outings, wedding guests and pilgrimage groups.</p>
-              <a href="#booking" class="text-link" data-vehicle="minibus">Request this vehicle <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-
-          <article class="fleet-card">
-            <div class="fleet-media">
-              <img src="assets/img/fleet-coach-800.webp"
-                   srcset="assets/img/fleet-coach-480.webp 480w, assets/img/fleet-coach-800.webp 800w, assets/img/fleet-coach-1200.webp 1200w"
-                   sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" width="800" height="600"
-                   alt="A white touring coach parked by a pale wall" loading="lazy" />
-              <div class="seatchip" aria-hidden="true"><div class="seatmap" data-seats="50" data-small="1"></div></div>
-            </div>
-            <div class="fleet-body">
-              <h3 class="fleet-name">Coach</h3>
-              <p class="fleet-seats">35 to 50 seats</p>
-              <p class="fleet-desc">Full-size coaches for annual outings, conferences, college tours and large yatras.</p>
-              <a href="#booking" class="text-link" data-vehicle="bus">Request this vehicle <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-
-          <article class="fleet-card">
-            <div class="fleet-media fleet-media--type" aria-hidden="true">
-              <div class="seatmap seatmap--convoy" data-convoy="5"></div>
-              <p class="fleet-type-l">Five coaches, one plan</p>
-            </div>
-            <div class="fleet-body">
-              <h3 class="fleet-name">Custom charter</h3>
-              <p class="fleet-seats">Any mix of vehicles</p>
-              <p class="fleet-desc">Several vehicles under one plan and one route manager, for conferences, weddings and big pilgrim groups.</p>
-              <a href="#booking" class="text-link" data-vehicle="custom">Plan a charter <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== WHY SPECTRUM ===== -->
-    <section id="why" class="sec" aria-labelledby="why-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-h2" id="why-h">What comes with every trip</h2>
-          <p class="sec-p">The same four standards for a 5 AM airport pickup, a 200-person conference move or a ten-day yatra.</p>
-        </div>
-
-        <div class="pillar-grid">
-          <div class="pillar">
-            <h3 class="pillar-title">Trained, verified drivers</h3>
-            <p class="pillar-body">Uniformed, with a government ID card, a valid commercial licence and a training card with refresher dates. Briefed on your route before they leave.</p>
-          </div>
-          <div class="pillar">
-            <h3 class="pillar-title">GPS and CCTV</h3>
-            <p class="pillar-body">GPS on every vehicle and CCTV cameras in staff buses. Drivers are registered under Motor Transport Act 173/212.</p>
-          </div>
-          <div class="pillar">
-            <h3 class="pillar-title">Billing you can check</h3>
-            <p class="pillar-body">Corporate accounts get one GST invoice a month, with route-level detail. We ask for feedback after every job and act on it.</p>
-          </div>
-          <div class="pillar">
-            <h3 class="pillar-title">A desk that picks up</h3>
-            <p class="pillar-body">The operations desk runs 24 hours a day, 7 days a week. If anything changes on the road, you hear it from us first.</p>
+          <h2 class="sec-h2" id="fleet-h">Six ways to travel, from 4 to 50 seats</h2>
+          <div>
+            <p class="sec-p">From an Innova for the airport run to a convoy of coaches for a conference. Every vehicle is air-conditioned and GPS-tracked.</p>
+            <a href="/fleet" class="text-link sec-link">See the whole fleet <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
-
-        <div class="stats" aria-label="Spectrum in numbers">
-          <div class="stat"><p class="stat-n">10,000+</p><p class="stat-l">clients served</p></div>
-          <div class="stat"><p class="stat-n"><span data-years>18</span>+</p><p class="stat-l">years since 2008</p></div>
-          <div class="stat"><p class="stat-n">3</p><p class="stat-l">languages at the desk</p></div>
-          <div class="stat"><p class="stat-n">24/7</p><p class="stat-l">operations desk</p></div>
-        </div>
+        <ul class="fleet-strip" role="list">
+          <li><a href="/fleet#suv" class="fleet-tile">
+            <span class="fleet-tile-media"><img src="assets/img/fleet-suv-480.webp" srcset="assets/img/fleet-suv-480.webp 480w, assets/img/fleet-suv-800.webp 800w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 200px" width="480" height="360" alt="A white Toyota Innova Crysta" loading="lazy" /></span>
+            <span class="fleet-tile-name">Sedan and SUV</span>
+            <span class="fleet-tile-seats">4 to 7 seats</span>
+          </a></li>
+          <li><a href="/fleet#tempo" class="fleet-tile">
+            <span class="fleet-tile-media"><img src="assets/img/fleet-tempo-480.webp" srcset="assets/img/fleet-tempo-480.webp 480w, assets/img/fleet-tempo-800.webp 800w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 200px" width="480" height="360" alt="A white Force Tempo Traveller" loading="lazy" /></span>
+            <span class="fleet-tile-name">Tempo Traveller</span>
+            <span class="fleet-tile-seats">9 to 14 seats</span>
+          </a></li>
+          <li><a href="/fleet#urbania" class="fleet-tile">
+            <span class="fleet-tile-media"><img src="assets/img/fleet-urbania-480.webp" srcset="assets/img/fleet-urbania-480.webp 480w, assets/img/fleet-urbania-800.webp 800w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 200px" width="480" height="360" alt="A white Force Urbania" loading="lazy" /></span>
+            <span class="fleet-tile-name">Urbania</span>
+            <span class="fleet-tile-seats">13 to 17 seats</span>
+          </a></li>
+          <li><a href="/fleet#minibus" class="fleet-tile">
+            <span class="fleet-tile-media"><img src="assets/img/fleet-minibus-480.webp" srcset="assets/img/fleet-minibus-480.webp 480w, assets/img/fleet-minibus-800.webp 800w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 200px" width="480" height="360" alt="A white Tata mini bus" loading="lazy" /></span>
+            <span class="fleet-tile-name">Mini bus</span>
+            <span class="fleet-tile-seats">20 to 32 seats</span>
+          </a></li>
+          <li><a href="/fleet#coach" class="fleet-tile">
+            <span class="fleet-tile-media"><img src="assets/img/fleet-coach-480.webp" srcset="assets/img/fleet-coach-480.webp 480w, assets/img/fleet-coach-800.webp 800w" sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 200px" width="480" height="360" alt="A white touring coach" loading="lazy" /></span>
+            <span class="fleet-tile-name">Coach</span>
+            <span class="fleet-tile-seats">35 to 50 seats</span>
+          </a></li>
+          <li><a href="/fleet#charter" class="fleet-tile fleet-tile--charter">
+            <span class="fleet-tile-media" aria-hidden="true"><span class="seatmap seatmap--convoy" data-convoy="2"></span></span>
+            <span class="fleet-tile-name">Custom charter</span>
+            <span class="fleet-tile-seats">Any mix of vehicles</span>
+          </a></li>
+        </ul>
       </div>
     </section>
 
@@ -452,14 +313,16 @@
       </div>
     </section>
 
-    <!-- ===== TOURS ===== -->
-    <section id="tours" class="sec sec--alt" aria-labelledby="tours-h">
+    <!-- ===== TOURS (the three most-booked; the board and the rest are on /tours) ===== -->
+    <section id="top-routes" class="sec" aria-labelledby="tours-h">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="sec-h2" id="tours-h">Tours and pilgrimages from Ahmedabad</h2>
-          <p class="sec-p">Our three most-booked routes, each with its own plan and price on request. Any other route, we build to order.</p>
+          <h2 class="sec-h2" id="tours-h">Our most-booked routes from Ahmedabad</h2>
+          <div>
+            <p class="sec-p">Each with its own plan and a price on request. Any other route, we build to order.</p>
+            <a href="/tours" class="text-link sec-link">All routes and the best months <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
-
         <div class="route-grid">
           <a href="/chardham-yatra" class="route-card">
             <div class="route-media">
@@ -499,306 +362,25 @@
           </a>
         </div>
 
-        <div class="board-wrap" data-board>
-          <div class="board-head">
-            <h3 class="board-h">Routes from Ahmedabad</h3>
-            <p class="board-season" data-season>Each route has its months. The board marks the ones that are good to travel now.</p>
-          </div>
-          <div class="board">
-            <table>
-              <caption>Popular routes from Ahmedabad with approximate road distance, driving time and the best months to go</caption>
-              <thead>
-                <tr><th scope="col">No.</th><th scope="col">Destination</th><th scope="col">Distance</th><th scope="col">By road</th><th scope="col">Best months</th><th scope="col">Now</th></tr>
-              </thead>
-              <tbody>
-                <tr data-months="1,2,3,4,5,6,7,8,9,10,11,12" data-name="the Statue of Unity">
-                  <td><span data-flap>01</span></td>
-                  <td><a class="row-link" href="/statue-of-unity"><span data-flap>Statue of Unity</span></a></td>
-                  <td><span data-flap>200 km</span></td>
-                  <td><span data-flap>3.5 h</span></td>
-                  <td><span data-flap>All year</span></td>
-                  <td><span class="now">Any time</span></td>
-                </tr>
-                <tr data-months="10,11,12,1,2,3" data-name="Somnath" data-off="From October">
-                  <td><span data-flap>02</span></td>
-                  <td><a class="row-link" href="/somnath-dwarka"><span data-flap>Somnath</span></a></td>
-                  <td><span data-flap>400 km</span></td>
-                  <td><span data-flap>5.5 h</span></td>
-                  <td><span data-flap>Oct to Mar</span></td>
-                  <td><span class="now">From October</span></td>
-                </tr>
-                <tr data-months="10,11,12,1,2,3" data-name="Dwarka" data-off="From October">
-                  <td><span data-flap>03</span></td>
-                  <td><a class="row-link" href="/somnath-dwarka"><span data-flap>Dwarka</span></a></td>
-                  <td><span data-flap>440 km</span></td>
-                  <td><span data-flap>7 h</span></td>
-                  <td><span data-flap>Oct to Mar</span></td>
-                  <td><span class="now">From October</span></td>
-                </tr>
-                <tr data-months="9,10,11,12,1,2,3" data-name="Udaipur" data-off="From September">
-                  <td><span data-flap>04</span></td>
-                  <td><a class="row-link" href="#booking"><span data-flap>Udaipur</span></a></td>
-                  <td><span data-flap>260 km</span></td>
-                  <td><span data-flap>4.5 h</span></td>
-                  <td><span data-flap>Sep to Mar</span></td>
-                  <td><span class="now">From September</span></td>
-                </tr>
-                <tr data-months="10,11,12,1,2,3" data-name="Jaipur" data-off="From October">
-                  <td><span data-flap>05</span></td>
-                  <td><a class="row-link" href="#booking"><span data-flap>Jaipur</span></a></td>
-                  <td><span data-flap>670 km</span></td>
-                  <td><span data-flap>11 h</span></td>
-                  <td><span data-flap>Oct to Mar</span></td>
-                  <td><span class="now">From October</span></td>
-                </tr>
-                <tr data-months="5,6,9,10" data-name="the Chardham Yatra" data-off="Opens in May">
-                  <td><span data-flap>06</span></td>
-                  <td><a class="row-link" href="/chardham-yatra"><span data-flap>Haridwar</span></a></td>
-                  <td><span data-flap>1150 km</span></td>
-                  <td><span data-flap>2 days</span></td>
-                  <td><span data-flap>May Jun Sep Oct</span></td>
-                  <td><span class="now">Opens in May</span></td>
-                </tr>
-                <tr data-months="1,2,3,4,5,6,7,8,9,10,11,12" data-name="">
-                  <td><span data-flap>07</span></td>
-                  <td><a class="row-link" href="#booking"><span data-flap>Mumbai Airport</span></a></td>
-                  <td><span data-flap>530 km</span></td>
-                  <td><span data-flap>9 h</span></td>
-                  <td><span data-flap>Daily</span></td>
-                  <td><span class="now">Any time</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="board-note">Distances and times are approximate, by road from Ahmedabad. Haridwar is the start of the Chardham Yatra.</p>
-        </div>
-
-        <div class="more-routes">
-          <div>
-            <h3 class="more-routes-h">More routes we run</h3>
-            <p class="sec-p">Send us the dates and the group size. We reply with a route and a vehicle within 24 hours.</p>
-            <a href="#booking" class="btn-solid">Plan a custom tour</a>
-          </div>
-          <ul class="tour-list" role="list">
-            <li class="tour-row"><h4 class="tour-title">Pilgrimage circuits</h4><p class="tour-sub">Shirdi, Tirupati, Vaishno Devi</p></li>
-            <li class="tour-row"><h4 class="tour-title">Rajasthan</h4><p class="tour-sub">Jaipur, Udaipur, Jodhpur, Jaisalmer, Pushkar. 5 to 14 days</p></li>
-            <li class="tour-row"><h4 class="tour-title">The Himalayas</h4><p class="tour-sub">Manali, Shimla, Spiti Valley, Leh and Ladakh. Seasonal</p></li>
-            <li class="tour-row"><h4 class="tour-title">Kerala backwaters</h4><p class="tour-sub">Kochi, Munnar, Alleppey, Thekkady, Kovalam</p></li>
-            <li class="tour-row"><h4 class="tour-title">Goa and the coast</h4><p class="tour-sub">North and South Goa, the Konkan coast, Diu</p></li>
-            <li class="tour-row"><h4 class="tour-title">Corporate retreats</h4><p class="tour-sub">Team outings, incentive trips, MICE and conference transfers</p></li>
-            <li class="tour-row"><h4 class="tour-title">Airport transfers</h4><p class="tour-sub">Ahmedabad airport daily. Mumbai, Delhi and other airports on request</p></li>
-            <li class="tour-row"><h4 class="tour-title">Weddings and events</h4><p class="tour-sub">Baraat convoys, guest pickups and venue shuttles</p></li>
-          </ul>
-        </div>
       </div>
     </section>
 
-    <!-- ===== ONE TRIP (moment: photo-chapters) ===== -->
-    <section id="journey" class="sec chapters" data-moment="photo-chapters" aria-labelledby="journey-h">
-      <div class="wrap mo-ph">
-        <div class="mo-ph__head">
-          <h2 class="sec-h2" id="journey-h">One trip, from the first call to the road home</h2>
-          <p class="sec-p">How a Chardham Yatra goes with us. Every trip runs the same way, whether it is a day at the Statue of Unity or a fortnight in the hills.</p>
-        </div>
-        <ol class="mo-ph__list">
-          <li class="mo-ph__ch">
-            <figure class="mo-ph__pic"><img src="assets/img/trip-call-1200.webp" srcset="assets/img/trip-call-800.webp 800w, assets/img/trip-call-1200.webp 1200w, assets/img/trip-call-1672.webp 1672w" sizes="(max-width: 900px) 100vw, 1240px" alt="A road map of India, a phone, a notebook and a glass of chai on a wooden desk" width="1672" height="941" loading="lazy" /></figure>
-            <h3>The call</h3>
-            <p>You call or WhatsApp the desk with dates, group size and pace. A plan and a price come back within 24 hours.</p>
-          </li>
-          <li class="mo-ph__ch">
-            <figure class="mo-ph__pic"><img src="assets/img/trip-dawn-1200.webp" srcset="assets/img/trip-dawn-800.webp 800w, assets/img/trip-dawn-1200.webp 1200w, assets/img/trip-dawn-1672.webp 1672w" sizes="(max-width: 900px) 100vw, 1240px" alt="A driver loading a suitcase into a white van outside a house before sunrise" width="1672" height="941" loading="lazy" /></figure>
-            <h3>Before dawn</h3>
-            <p>The driver is at your gate early, in uniform, with the vehicle checked and the route briefed.</p>
-          </li>
-          <li class="mo-ph__ch">
-            <figure class="mo-ph__pic"><img src="assets/img/trip-road-1200.webp" srcset="assets/img/trip-road-800.webp 800w, assets/img/trip-road-1200.webp 1200w, assets/img/trip-road-1672.webp 1672w" sizes="(max-width: 900px) 100vw, 1240px" alt="A white van small on a mountain road above a misty valley" width="1672" height="941" loading="lazy" /></figure>
-            <h3>On the road</h3>
-            <p>GPS on the vehicle and the desk on call day and night. Stops for meals and rest are planned, not guessed.</p>
-          </li>
-          <li class="mo-ph__ch">
-            <figure class="mo-ph__pic"><img src="assets/img/trip-darshan-1200.webp" srcset="assets/img/trip-darshan-800.webp 800w, assets/img/trip-darshan-1200.webp 1200w, assets/img/trip-darshan-1672.webp 1672w" sizes="(max-width: 900px) 100vw, 1240px" alt="Pilgrims walking up the stone path to Kedarnath temple at first light" width="1672" height="941" loading="lazy" /></figure>
-            <h3>Darshan, then home</h3>
-            <p>The driver waits while you visit. The road back is already planned, and the desk checks in until you are home.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== ABOUT ===== -->
-    <section id="about" class="sec" aria-labelledby="about-h">
-      <div class="wrap about-grid">
-        <div class="about-photo">
-          <img src="assets/img/about-ahmedabad-900.webp"
-               srcset="assets/img/about-ahmedabad-600.webp 600w, assets/img/about-ahmedabad-900.webp 900w, assets/img/about-ahmedabad-1122.webp 1122w"
-               sizes="(max-width: 900px) 100vw, 45vw" width="1122" height="1402"
-               alt="The Sabarmati riverfront in Ahmedabad just after sunrise" loading="lazy" />
-          <div class="seal about-stamp" aria-hidden="true"><span class="seal-n"><span data-years>18</span></span><span class="seal-l">years</span></div>
-        </div>
-
-        <div class="about-text">
-          <h2 class="sec-h2" id="about-h">From one office in Sarkhej to routes across India</h2>
-          <p class="sec-p">Spectrum Tour &amp; Travel opened on 11 November 2008 in Sarkhej, Ahmedabad, with a few vehicles and one job: getting company staff to work on time. It grew across Gujarat, then nationwide.</p>
-          <p class="sec-p">Today the fleet runs from 4-seat sedans to 50-seat coaches. We move staff for Mitsubishi Electric, Nestl&eacute;, Tata and Adani every day, and run pilgrimages, tours and conference transport for more than 10,000 clients.</p>
-
-          <dl class="about-creds">
-            <div class="about-cred"><dt>Established</dt><dd>11 November 2008</dd></div>
-            <div class="about-cred"><dt>Registration</dt><dd>GJ01D0094760</dd></div>
-            <div class="about-cred"><dt>GST</dt><dd>24AYYPS9396M1ZW</dd></div>
-            <div class="about-cred"><dt>PAN</dt><dd>AYYPS9396M</dd></div>
-            <div class="about-cred"><dt>Motor Transport</dt><dd>Act 173/212</dd></div>
-            <div class="about-cred"><dt>Head office</dt><dd>Sarkhej, Ahmedabad</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section id="faq" class="sec sec--alt" aria-labelledby="faq-h">
-      <div class="wrap faq-grid">
-        <div>
-          <h2 class="sec-h2" id="faq-h">Questions before you book</h2>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary class="faq-q">How far ahead should I book a Chardham Yatra?</summary>
-              <div class="faq-a"><p>One to two months ahead, and earlier for the April to June peak. Hill routes need specialist drivers and particular vehicle sizes, so early booking secures the right combination for your group.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary class="faq-q">Do you run vehicles outside Ahmedabad and Gujarat?</summary>
-              <div class="faq-a"><p>Yes. Vehicles leave from Ahmedabad for outstation trips anywhere in India, and we plan multi-city routes across Rajasthan, Kerala, Himachal Pradesh, Ladakh and more.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary class="faq-q">How do you keep passengers safe?</summary>
-              <div class="faq-a"><p>Every vehicle has GPS and staff buses have CCTV cameras. Drivers are uniformed, carry government ID cards and valid commercial licences, and are registered under Motor Transport Act 173/212. The operations desk runs 24/7.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary class="faq-q">Can you arrange an airport transfer at short notice?</summary>
-              <div class="faq-a"><p>Same-day airport transfers are possible when a vehicle is free. For regular corporate airport runs, a monthly account gives you priority scheduling. We cover Ahmedabad airport and can arrange transfers to and from Mumbai and Delhi.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary class="faq-q">What do you offer for large groups?</summary>
-              <div class="faq-a"><p>Mini buses from 20 to 32 seats, coaches from 35 to 50 seats, and multi-vehicle combinations. For conferences or pilgrimages of 200 people or more we run a convoy of coaches with a route manager.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary class="faq-q">Do you offer monthly corporate billing?</summary>
-              <div class="faq-a"><p>Yes. Corporate accounts get one GST invoice a month with route-level detail and a named account manager. GST No. 24AYYPS9396M1ZW.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary class="faq-q">Can we hire the Urbania for a wedding?</summary>
-              <div class="faq-a"><p>Yes. The Urbania (13 to 17 seats) is available for weddings, engagements, baraat convoys and private events. Book 7 to 14 days ahead for wedding dates.</p></div>
-            </details>
+    <!-- ===== CLOSE: a quote, and the next stop on the line ===== -->
+    <section class="next-stop" aria-label="Get a quote">
+      <div class="wrap next-grid">
+        <div class="next-cta">
+          <h2 class="next-h">Tell us the route and the group size.</h2>
+          <p class="sec-p">A vehicle and a price come back within 24 hours.</p>
+          <div class="hero-btns">
+            <a href="/contact" class="btn-solid">Get a quote</a>
+            <a href="https://wa.me/916356793922" class="btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
           </div>
         </div>
-
-        <aside class="desk-card" aria-labelledby="desk-h">
-          <h3 class="desk-h" id="desk-h">Talk to the travel desk</h3>
-          <p class="desk-p">Call or WhatsApp us in English, Hindi or Gujarati. Written enquiries get a reply within 24 hours.</p>
-          <a href="tel:+916356793922" class="desk-phone">+91 63567 93922</a>
-          <a href="https://wa.me/916356793922" class="btn-solid" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ===== BOOKING ===== -->
-    <section id="booking" class="sec" aria-labelledby="booking-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-h2" id="booking-h">Get a quote for your trip</h2>
-          <p class="sec-p">Tell us where, when and how many. We reply with a vehicle and a price within 24 hours.</p>
-        </div>
-
-        <div class="booking-grid">
-          <form class="form" id="enquiry-form" novalidate>
-            <input type="hidden" name="_subject" value="New enquiry from spectrumtourandtravels.in" />
-            <div class="form-row-2">
-              <div class="form-field">
-                <label class="form-lbl" for="fname">First name</label>
-                <input class="form-ctrl" type="text" id="fname" name="fname" required autocomplete="given-name" />
-              </div>
-              <div class="form-field">
-                <label class="form-lbl" for="lname">Last name</label>
-                <input class="form-ctrl" type="text" id="lname" name="lname" required autocomplete="family-name" />
-              </div>
-            </div>
-            <div class="form-row-2">
-              <div class="form-field">
-                <label class="form-lbl" for="email">Email</label>
-                <input class="form-ctrl" type="email" id="email" name="email" required autocomplete="email" />
-              </div>
-              <div class="form-field">
-                <label class="form-lbl" for="phone">Phone <span>(optional)</span></label>
-                <input class="form-ctrl" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" />
-              </div>
-            </div>
-            <div class="form-row-2">
-              <div class="form-field">
-                <label class="form-lbl" for="travel-type">Type of travel</label>
-                <select class="form-ctrl" id="travel-type" name="travel-type">
-                  <option value="">Choose one</option>
-                  <option value="corporate">Corporate transfer</option>
-                  <option value="staff">Staff transport</option>
-                  <option value="tour">Leisure tour</option>
-                  <option value="pilgrimage">Pilgrimage</option>
-                  <option value="event">Event or conference</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label class="form-lbl" for="vehicle">Vehicle</label>
-                <select class="form-ctrl" id="vehicle" name="vehicle">
-                  <option value="">Not sure yet</option>
-                  <option value="sedan">Sedan or SUV (4 to 7)</option>
-                  <option value="tempo">Tempo Traveller (9 to 14)</option>
-                  <option value="urbania">Urbania (13 to 17)</option>
-                  <option value="minibus">Mini bus (20 to 32)</option>
-                  <option value="bus">Coach (35 to 50)</option>
-                  <option value="custom">Custom charter</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-row-2">
-              <div class="form-field">
-                <label class="form-lbl" for="jfrom">From</label>
-                <input class="form-ctrl" type="text" id="jfrom" name="jfrom" placeholder="Ahmedabad" />
-              </div>
-              <div class="form-field">
-                <label class="form-lbl" for="jto">To</label>
-                <input class="form-ctrl" type="text" id="jto" name="jto" />
-              </div>
-            </div>
-            <div class="form-field">
-              <label class="form-lbl" for="jdate">Travel date</label>
-              <input class="form-ctrl" type="date" id="jdate" name="jdate" />
-            </div>
-            <div class="form-field">
-              <label class="form-lbl" for="msg">Anything else <span>(optional)</span></label>
-              <textarea class="form-ctrl" id="msg" name="msg" placeholder="Number of passengers, return trip, special needs"></textarea>
-            </div>
-            <button type="submit" class="form-submit">Send enquiry</button>
-            <p id="form-ok" role="status">Thank you. Your enquiry is with the travel desk, and we will reply within 24 hours.</p>
-            <p id="form-err" role="alert">That did not send. Please try again, or call +91 63567 93922.</p>
-          </form>
-
-          <div class="contacts">
-            <div class="contact-block">
-              <p class="contact-label">Call the desk</p>
-              <p class="contact-value"><a href="tel:+916356793922" class="contact-big">+91 63567 93922</a></p>
-            </div>
-            <div class="contact-block">
-              <p class="contact-label">WhatsApp</p>
-              <p class="contact-value"><a href="https://wa.me/916356793922" target="_blank" rel="noopener noreferrer">Chat on WhatsApp &rarr;</a></p>
-            </div>
-            <div class="contact-block">
-              <p class="contact-label">Email</p>
-              <p class="contact-value"><a href="mailto:traveldeskspectrum@gmail.com">traveldeskspectrum@gmail.com</a></p>
-            </div>
-            <div class="contact-block">
-              <p class="contact-label">Head office</p>
-              <address class="contact-value">C-324, Seventh Heaven Corporate Building,<br />Sarkhej, Ahmedabad</address>
-              <p class="contact-value"><a href="https://maps.google.com/?q=C-324+Seventh+Heaven+Corporate+Building+Sarkhej+Ahmedabad" target="_blank" rel="noopener noreferrer">Get directions &rarr;</a></p>
-            </div>
-          </div>
-        </div>
+        <a href="/about" class="next-card">
+          <img src="assets/img/about-ahmedabad-600.webp" alt="The Sabarmati riverfront in Ahmedabad just after sunrise" width="800" height="533" loading="lazy" />
+          <span class="next-l">Next stop</span>
+          <span class="next-t">Our story, since 2008 <span class="arrow" aria-hidden="true">&rarr;</span></span>
+        </a>
       </div>
     </section>
 
@@ -812,12 +394,12 @@
         <p>Corporate cabs, staff transport and group tours from Ahmedabad since 2008.<span class="sig">Your journey is our purpose</span></p>
       </div>
       <div>
-        <p class="foot-col-h">On this page</p>
+        <p class="foot-col-h">Spectrum</p>
         <ul class="foot-links" role="list">
-          <li><a href="#fleet">The fleet</a></li>
-          <li><a href="#why">Why Spectrum</a></li>
-          <li><a href="#about">Our story</a></li>
-          <li><a href="#faq">Questions</a></li>
+          <li><a href="/fleet">The fleet</a></li>
+          <li><a href="/fleet#standards">Our standards</a></li>
+          <li><a href="/about">Our story</a></li>
+          <li><a href="/contact#faq">Questions</a></li>
         </ul>
       </div>
       <div>
@@ -826,10 +408,10 @@
           <li><a href="/chardham-yatra">Chardham Yatra</a></li>
           <li><a href="/somnath-dwarka">Somnath and Dwarka</a></li>
           <li><a href="/statue-of-unity">Statue of Unity</a></li>
-          <li><a href="#tours">More routes</a></li>
+          <li><a href="/tours">All routes</a></li>
         </ul>
       </div>
-      <div>
+      <div class="foot-contact">
         <p class="foot-col-h">Contact</p>
         <ul class="foot-links" role="list">
           <li><a href="tel:+916356793922">+91 63567 93922</a></li>

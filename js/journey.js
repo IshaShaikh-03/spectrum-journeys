@@ -45,7 +45,34 @@
 
   // ── Line map: a railway line down the page, one station per section ──
   const map = document.querySelector('.line-map');
-  if (map) {
+  if (map && map.hasAttribute('data-site')) {
+    // One station per page. The page you are on is lit; the carriage rides towards the next station
+    // as you read, and the next station's name appears as you reach the end of the page.
+    const stations = [...map.querySelectorAll('li[data-page]')];
+    const n = stations.length;
+    const cur = Math.max(0, stations.findIndex(li => li.classList.contains('is-current')));
+    stations.forEach((li, i) => {
+      li.style.setProperty('--y', n > 1 ? i / (n - 1) : 0);
+      li.classList.toggle('is-here', i === cur);
+      li.classList.toggle('is-past', i < cur);
+    });
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      const frac = room > 0 ? Math.min(1, Math.max(0, window.scrollY / room)) : 1;
+      const p = cur >= n - 1 ? 1 : (cur + frac * 0.94) / (n - 1);
+      map.style.setProperty('--p', p.toFixed(4));
+      if (cur < n - 1) stations[cur + 1].classList.toggle('is-next', frac > 0.82);
+      const foot = document.querySelector('footer');
+      map.classList.toggle('is-away', !!foot && foot.getBoundingClientRect().top < window.innerHeight * 0.85);
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    window.addEventListener('load', ask);
+    update();
+  } else if (map) {
     const stations = [...map.querySelectorAll('li[data-st]')];
     const n = stations.length;
     stations.forEach((li, i) => li.style.setProperty('--y', n > 1 ? i / (n - 1) : 0));
@@ -232,6 +259,7 @@
     ['.stats', ''], ['.route-card', ''], ['.board-wrap', ''], ['.more-routes > div', ''], ['.tour-row', ''],
     ['.about-photo', 'photo'], ['.about-text > .sec-p', ''], ['.about-creds', ''], ['.faq-item', ''], ['.desk-card', ''],
     ['.form', ''], ['.contact-block', ''], ['.statement-sign', ''], ['.stops-sec', ''],
+    ['.sec-head .sec-link', ''], ['.fleet-strip > li', ''], ['.faq-side .sec-p', ''], ['.next-cta', ''], ['.next-card', 'photo'],
     ['.rp-main > *', ''], ['.rp-sidebar-card', ''], ['.footer-grid > *', '']
   ];
   const targets = [];

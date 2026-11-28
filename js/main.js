@@ -53,6 +53,16 @@ if (burger && mobMenu && mobClose) {
 
 // ── "Request this vehicle" pre-selects the vehicle in the form ──
 const vehicleSelect = document.getElementById('vehicle');
+// Links from the other pages carry the choice in the address: /contact?vehicle=minibus or ?type=corporate
+(function preselect() {
+  const q = new URLSearchParams(location.search);
+  const pick = (id, value) => {
+    const sel = document.getElementById(id);
+    if (sel && value && [...sel.options].some(o => o.value === value)) sel.value = value;
+  };
+  pick('vehicle', q.get('vehicle'));
+  pick('travel-type', q.get('type'));
+})();
 document.querySelectorAll('[data-vehicle]').forEach(link => {
   link.addEventListener('click', () => {
     if (vehicleSelect) vehicleSelect.value = link.dataset.vehicle;

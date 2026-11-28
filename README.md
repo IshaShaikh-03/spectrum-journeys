@@ -54,14 +54,15 @@ So the design borrows from Japanese editorial restraint rather than a tourism te
 
 ## How it's built
 
-- **No framework, no build step.** `index.html`, `css/main.css` and `js/main.js`, served as they are. Photographs are WebP in three or four widths for `srcset`; the full-size originals live in the client folder (`Work/Clients/Spectrum Tours and Travels/Website Images`), not in this repo.
-- **A journey, not a template.** On wide screens the page is drawn as a railway line in the left margin: it starts at Ahmedabad, every section is a station, and a vermilion carriage rides it as you scroll (`js/journey.js`). Tours sit on a split-flap routes board that marks what is in season this month; vehicles without photos show their seat plan, filling seat by seat; each tour page draws its route as a line of stations; in Chrome, a tour photo morphs into its page (View Transitions).
-- **Two scroll moments** from the design kit (`js/moments/`): a statement that darkens word by word, and one trip told in four photographs that wipe up from the foot.
+- **Five pages, not one long scroll.** Home (`index.html`) is the short version: hero, clients, the two kinds of travel, the fleet as a strip, the statement, the three most-booked routes. The detail lives on `fleet.html`, `tours.html`, `about.html` and `contact.html`, and every page ends with a quote button and a "next stop" card. Old one-page links (`/#fleet`, `/#booking` ...) are forwarded to the new pages by a line of script in the home page's head. Nav, footer and the line map are repeated in each file, so a change there goes in all of them.
+- **No framework, no build step.** The HTML files, `css/main.css` and `js/main.js`, served as they are. Photographs are WebP in three or four widths for `srcset`; the full-size originals live in the client folder (`Work/Clients/Spectrum Tours and Travels/Website Images`), not in this repo.
+- **A journey, not a template.** On wide screens the site is drawn as a railway line in the left margin: it starts at Ahmedabad (home), every page is a station, and a vermilion carriage rides it as you scroll (`js/journey.js`). Tours sit on a split-flap routes board that marks what is in season this month; vehicles without photos show their seat plan, filling seat by seat; each tour page draws its route as a line of stations; in Chrome, a tour photo morphs into its page (View Transitions).
+- **Two scroll moments** from the design kit (`js/moments/`): a statement that darkens word by word (home), and one trip told in four photographs that wipe up from the foot (about).
 - **Quiet everywhere else.** The hero enters once on load (words rise, the photo is uncovered, the seal stamps); links, cards and photos answer the pointer. Motion runs whatever the OS reduce-motion setting says (the owner keeps it on and wants the page alive), and a stepped mouse wheel gets an eased glide (`js/main.js`).
 - **Facts that keep themselves current.** The years since 11 November 2008 and the footer year are worked out in `js/main.js`, so the site never says "16 years" again.
 - **Enquiries through Formspree.** The form posts to Formspree, which emails the office, so the site has no server to run.
 - **Search and AI readers.** `TravelAgency`, `LocalBusiness`, `FAQPage` and service offers in JSON-LD, Open Graph and Twitter cards, a sitemap, a `robots.txt` that welcomes search and answer engines but turns away training-only scrapers, and an `llms.txt` with the company facts.
-- **Clean addresses.** `vercel.json` serves `/chardham-yatra` and the other routes without `.html`, and `.htaccess` does the same on Apache hosting.
+- **Clean addresses.** `vercel.json` serves `/fleet`, `/chardham-yatra` and the other pages without `.html`, and `.htaccess` does the same on Apache hosting.
 - **Canonical host** is `https://www.spectrumtourandtravels.in`; the bare domain redirects to it.
 
 | Layer | Choice |
